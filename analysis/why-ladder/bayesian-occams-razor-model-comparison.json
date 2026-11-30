@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:bayesian-occams-razor-model-comparison",
+  "title": "Bayesian Model Comparison & Automatic Occam's Razor",
+  "kind": "course_concept",
+  "provenance": {
+    "source": "raw-material/ch28-occams-razor.txt",
+    "sha256": "c8c13b2afb22ac026ae36f7cb4830f482c523ecb881d355e7456bf42eabd613e",
+    "inspection_scope": "selected_sections_read"
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "why_ladder": {
+    "what_changed": "Rank competing hypotheses by marginal likelihood (evidence integral P(D|H) = integral P(D|w,H) P(w|H) dw) instead of maximum-likelihood training fit.",
+    "why_it_helps": "Because every model's predictive probability over all possible datasets must sum to 1, an overly flexible model spreads its prior probability thinly across many datasets and automatically pays an Occam factor penalty on simple data.",
+    "why_that_matters": "Resolves the sample_support overfitting trap quantitatively without hand-tuned ad-hoc complexity penalties.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "A fortune-teller who predicts 'something will happen somewhere this year' gets far less credit when it rains on Tuesday than a forecaster who specifically predicted Tuesday rain.",
+    "disproof_test": "If a flexible model with a wide prior assigned higher total probability mass than 1 across all datasets, the automatic Occam penalty would disappear."
+  },
+  "mml": {
+    "question_and_purpose": "Why does probability automatically punish an overly complicated theory even when it fits the data slightly better?",
+    "everyday_words": [
+      "spread",
+      "budget",
+      "simple",
+      "credit",
+      "fit"
+    ],
+    "layer_1_plain_answer": "Every model has the same fixed probability budget of one to spread across all possible datasets it could explain. A complex model can explain almost anything, so it spreads its budget very thinly. A simple model puts big bets on a narrow range of outcomes. When real data lands inside that narrow range, the simple model earns more credit than a complex model with a slightly tighter fit.",
+    "answer_changing_condition": "Once enough data accumulates that the simple model's fit is genuinely wrong, the complex model's much stronger data match overcomes its complexity penalty.",
+    "familiar_situation": "Betting $100 on one specific horse pays far more when it wins than splitting $1 across a hundred different horses.",
+    "what_analogy_does_not_preserve": "Racetrack odds are set by a bookmaker, whereas Bayesian evidence integrates continuously over parameter volume (the Occam factor).",
+    "transfer": {
+      "unfamiliar_puzzle": "A physicist compares a 2-parameter linear law against a 15-parameter polynomial on 12 noisy measurements. The polynomial achieves zero training error. Why does Bayesian evidence still favor the 2-parameter line?",
+      "same_mechanism_note": "The 15-parameter polynomial spreads its fixed probability budget over a vast space of wiggly curves, incurring a huge Occam factor penalty that outweighs its tiny training-error gain on 12 noisy points."
+    },
+    "rubric": {
+      "strong": "Explains probability conservation (fixed budget of 1) and the Occam factor: the 15-parameter model spreads mass too thinly across possible datasets.",
+      "partial": "Says the 15-parameter model is overfitting, without explaining why marginal likelihood automatically penalizes parameter volume.",
+      "misconception": "Assumes Bayesian model selection requires adding a manual penalty term by hand because raw probability always picks the best training fit."
+    },
+    "precise_terms": [
+      {
+        "term": "Marginal Likelihood / Evidence P(D|H)",
+        "plain_meaning": "How much of a model's fixed probability budget landed on the actual observed data."
+      },
+      {
+        "term": "Occam Factor",
+        "plain_meaning": "The ratio of posterior to prior parameter volume measuring how tightly data constrained a complex model."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/ch28-occams-razor.txt (MacKay Ch 28: Model Comparison and Occam's Razor, boxes-behind-tree example, Occam factor)"
+      ],
+      "evidence_boundaries": "MacKay Chapter 28 shows evidence depends on prior width and requires tractable approximations (Laplace/variational/MCMC) in high dimensions.",
+      "verification_script": "none"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:ldpc-sparse-graph-message-passing",
+  "title": "Low-Density Parity-Check (LDPC) Codes & Sparse Message Passing",
+  "kind": "course_concept",
+  "provenance": {
+    "source": "raw-material/ch47-ldpc-codes.txt",
+    "sha256": "c77a1ad2b933dcda3e8adf1ae343cd6d1b767190e013867919329a6b1d5e6781",
+    "inspection_scope": "selected_sections_read"
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "why_ladder": {
+    "what_changed": "Construct error-correcting codes from sparse bipartite parity-check graphs (few 1s per row/column) decoded iteratively by local belief-propagation (sum-product) message passing.",
+    "why_it_helps": "Sparsity keeps per-iteration decoding cost linear in block length O(N) while long random-like sparse graphs behave locally like trees, approaching Shannon's capacity limit within fractions of a decibel.",
+    "why_that_matters": "Solves both the information capacity limit and the waiting_or_movement decoding-complexity wall that made dense random block codes unusable.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "Solving a giant Sudoku puzzle where each clue only links a few squares lets neighbors pass quick local hints until every corrupted digit snaps back into place.",
+    "disproof_test": "If dense random parity-check matrices could be decoded at the same linear O(N) time and near-capacity error rate as sparse LDPC graphs, sparsity would not be driving decoding tractability."
+  },
+  "mml": {
+    "question_and_purpose": "How can a receiver decode giant capacity-approaching error codes in real time without checking exponentially many possible messages?",
+    "everyday_words": [
+      "sparse",
+      "check",
+      "hint",
+      "pass",
+      "fast"
+    ],
+    "layer_1_plain_answer": "Dense random codes reach top speed limits, but finding the original message requires an impossibly slow global search. Making each parity check touch only a tiny sparse handful of bits turns the code into a loose network of local clues. Neighbors pass quick probability hints back and forth until errors clear out fast.",
+    "answer_changing_condition": "If the sparse network has many tiny short loops, hints echo back to themselves and iterative decoding can stall.",
+    "familiar_situation": "Solving a crossword puzzle by passing clues between intersecting horizontal and vertical words fixes typos far faster than testing every possible combination of letters on the grid.",
+    "what_analogy_does_not_preserve": "Crossword words are discrete dictionary lookups, whereas LDPC decoding passes continuous log-likelihood ratio beliefs over noisy real-valued signals.",
+    "transfer": {
+      "unfamiliar_puzzle": "A 5G modem team needs near-Shannon-capacity decoding on 10,000-bit frames within microseconds. Why does a sparse parity-check graph with belief propagation beat a dense maximum-likelihood lookup?",
+      "same_mechanism_note": "Dense maximum-likelihood decoding scales exponentially in block length, whereas sparse LDPC message passing runs in O(N) parallel local updates per round while approaching channel capacity."
+    },
+    "rubric": {
+      "strong": "Contrasts exponential dense decoding against linear O(N) sparse message passing and notes the short-cycle/girth condition for reliable convergence.",
+      "partial": "Says LDPC is faster and near capacity, without explaining how sparsity enables local message passing.",
+      "misconception": "Assumes sparser codes automatically have weaker error correction than dense codes of the same length."
+    },
+    "precise_terms": [
+      {
+        "term": "Low-Density Parity-Check (LDPC) Code",
+        "plain_meaning": "A block error code whose check matrix is almost all zeros so each check links only a few bits."
+      },
+      {
+        "term": "Sum-Product / Belief Propagation Decoding",
+        "plain_meaning": "Passing local probability hints back and forth across a sparse check graph until noise clears."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/ch47-ldpc-codes.txt (MacKay Ch 47: Gallager/MacKay LDPC codes, sparse factor graph, sum-product decoding, Shannon-limit performance)"
+      ],
+      "evidence_boundaries": "MacKay Chapter 47 notes loopy belief propagation is approximate on graphs with cycles and can exhibit error floors on poorly constructed short-cycle graphs.",
+      "verification_script": "none"
+    }
+  }
+}

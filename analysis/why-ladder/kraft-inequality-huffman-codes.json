@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:kraft-inequality-huffman-codes",
+  "title": "Symbol Codes, Kraft's Inequality & Huffman Optimal Trees",
+  "kind": "course_concept",
+  "provenance": {
+    "source": "raw-material/ch05-symbol-codes.txt",
+    "sha256": "29e317025b2cc845e8d3fc2ac1d5b40243b6f85480b44ccfe602ac35715452ba",
+    "inspection_scope": "selected_sections_read"
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "why_ladder": {
+    "what_changed": "Assign variable-length prefix-free binary codewords obeying Kraft's budget sum(2^-l_i) <= 1 via Huffman's bottom-up merging of the two least-probable symbols.",
+    "why_it_helps": "Prefix-free codes decode instantaneously without separators, Kraft's inequality prices every short codeword by the tree budget it consumes, and Huffman matches lengths to log2(1/p_i) within 1 bit of entropy.",
+    "why_that_matters": "Tightens the information encoding budget to H(X) <= L < H(X) + 1 bit per symbol while showing why stream/arithmetic codes beat integer-bit symbol codes.",
+    "fundamental_limit": "information",
+    "simple_picture": "Every short branch you claim on a binary decision tree blocks off an entire subtree below it, so you spend short branches only on the most frequent messages.",
+    "disproof_test": "If a uniquely decodable binary code had lengths satisfying sum(2^-l_i) > 1, Kraft's inequality would be violated."
+  },
+  "mml": {
+    "question_and_purpose": "How do you assign shorter codes to common letters without the receiver ever getting confused where one letter ends and the next begins?",
+    "everyday_words": [
+      "short",
+      "tree",
+      "budget",
+      "start",
+      "rarity"
+    ],
+    "layer_1_plain_answer": "If no code is the start of another code, the receiver knows instantly when each symbol ends. Every short code spends a large slice of your fixed tree budget, leaving fewer branches for other symbols. Merging the two rarest symbols first builds the cheapest tree, matching code length closely to symbol rarity.",
+    "answer_changing_condition": "When one symbol happens 99% of the time, giving it a whole 1-bit symbol code wastes almost a full bit per symbol; stream coding fixes that integer rounding.",
+    "familiar_situation": "Area codes and emergency numbers like 911 never appear as the start of any normal seven-digit phone number so the switchboard connects immediately.",
+    "what_analogy_does_not_preserve": "Phone numbers are chosen for human memory and geography, whereas Huffman trees dynamically minimize expected bit length from exact symbol probabilities.",
+    "transfer": {
+      "unfamiliar_puzzle": "A telemetry link sends status 'OK' 95% of the time and 'ERR' 5% of the time. Why does a single-symbol Huffman code still cost 1 full bit per message even though entropy is only 0.29 bits?",
+      "same_mechanism_note": "Symbol codes must spend at least 1 whole integer bit per symbol; reaching the 0.29-bit entropy floor requires blocking multiple symbols or using a stream/arithmetic code."
+    },
+    "rubric": {
+      "strong": "Explains the 1-bit integer-length floor of single-symbol prefix codes (H <= L < H+1) and recommends block or arithmetic/stream coding.",
+      "partial": "Notes that 'OK' still takes 1 bit, without connecting it to the integer-length overhead or stream coding.",
+      "misconception": "Assumes Huffman coding always equals exact entropy H(X) on every source."
+    },
+    "precise_terms": [
+      {
+        "term": "Kraft Inequality",
+        "plain_meaning": "The fixed tree budget sum(2^-l_i) <= 1 governing how many short prefix-free codes can coexist."
+      },
+      {
+        "term": "Huffman Coding",
+        "plain_meaning": "Building the shortest prefix-free tree by repeatedly merging the two rarest symbols."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/ch05-symbol-codes.txt (MacKay Ch 5: Symbol codes, supermarket/Kraft budget, Gibbs inequality, Huffman optimality)"
+      ],
+      "evidence_boundaries": "MacKay Chapter 5 proves Huffman optimality among symbol codes and notes its up-to-1-bit integer rounding penalty when probabilities are skewed.",
+      "verification_script": "none"
+    }
+  }
+}
