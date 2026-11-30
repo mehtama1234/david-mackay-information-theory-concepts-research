@@ -1,0 +1,10 @@
+{
+  "title": "David MacKay: Information Theory, Pattern Recognition, and Neural Networks",
+  "short_title": "MacKay Information Theory",
+  "institution": "University of Cambridge",
+  "term": "Classic Edition (ITILA)",
+  "official_url": "https://www.inference.org.uk/itprnn/book.html",
+  "hero_question": "What is the hard limit on compressing messages, beating noise, and learning from scarce data?",
+  "hero_answer": "Shannon entropy sets the floor on compression, channel capacity sets the ceiling on reliable signaling, and Bayes' rule scores hypotheses by how well they predict actual data.",
+  "source_count": 9
+}

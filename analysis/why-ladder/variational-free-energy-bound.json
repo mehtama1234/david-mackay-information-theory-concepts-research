@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:mackay-variational-free-energy",
+  "title": "Why Fitting a Simpler Distribution Turns Hard Integration into Optimization",
+  "kind": "textbook_chapter",
+  "provenance": {
+    "source": "raw-material/sources/ch33_variational_free_energy.txt",
+    "inspection_scope": "selected_sections_read",
+    "sha256": "1192bdf642d37aa95aea3af2ada81a2945aa842bf842b753bb7bc22fc2c5d4ca"
+  },
+  "why_ladder": {
+    "what_changed": "Variational inference approximates an intractable posterior with a tractable family Q and minimizes the variational free energy (relative entropy plus negative log evidence).",
+    "why_it_helps": "Minimizing the free energy simultaneously shrinks the mismatch to the true posterior and gives a guaranteed lower bound on the intractable log evidence.",
+    "why_that_matters": "Exact marginalization requires summing over exponentially many hidden configurations, so turning integration into bounded optimization trades exactness for tractable runtime.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "Fitting the snugest rubber glove over a lumpy rock so you can estimate the rock's volume quickly, knowing your glove estimate always bounds the true shape.",
+    "disproof_test": "If the chosen tractable family Q cannot represent correlations between variables, the tightest fit systematically underestimates uncertainty even at the global optimum."
+  },
+  "mml": {
+    "question_and_purpose": "How can you approximate a messy, uncomputable shape using a simple shape you can actually calculate?",
+    "everyday_words": [
+      "shape",
+      "simple",
+      "gap",
+      "bound",
+      "fit"
+    ],
+    "layer_1_plain_answer": "Adding up every corner of a wild high-dimensional shape takes longer than the age of the universe. Instead, pick a simple shape whose totals are easy to compute and adjust it to shrink the gap to the real target. Every improvement tightens a guaranteed bound on the true total.",
+    "answer_changing_condition": "If the simple family is too rigid to bend around the real shape, the tightest fit still leaves a permanent gap and hides real spread.",
+    "familiar_situation": "Estimating the area of an irregular lake by fitting the largest rectangle that stays cleanly inside the shoreline.",
+    "what_analogy_does_not_preserve": "A rectangle inside a lake gives a geometric area bound, whereas variational bounds balance average energy against spread so the approximation does not collapse to a single point.",
+    "transfer": {
+      "unfamiliar_puzzle": "A speech recognizer cannot sum over all possible hidden word alignments in real time. How does replacing the exact sum with a simpler factored family speed up decoding?",
+      "same_mechanism_note": "Replacing an intractable sum with an optimization over a factored family yields fast bounded inference."
+    },
+    "rubric": {
+      "strong": "Explains that optimizing a tractable family avoids exponential summation while providing a lower bound on log evidence, at the cost of ignoring correlations outside the family.",
+      "partial": "Notes that a simpler family is faster to compute without mentioning the bound or the variance-underestimation tradeoff.",
+      "misconception": "Assumes minimizing the bound always recovers the exact true posterior."
+    },
+    "precise_terms": [
+      {
+        "term": "Variational free energy",
+        "plain_meaning": "The objective balancing expected energy and spread whose minimum tightens the bound on true evidence."
+      },
+      {
+        "term": "Mean-field approximation",
+        "plain_meaning": "A tractable family that assumes hidden variables are independent so expectations factor cleanly."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/sources/ch33_variational_free_energy.txt: Chapter 33 Variational Methods"
+      ],
+      "evidence_boundaries": "Covers variational free energy from MacKay Ch. 33; tightness depends entirely on the expressiveness of the approximating family Q.",
+      "verification_script": "none"
+    }
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

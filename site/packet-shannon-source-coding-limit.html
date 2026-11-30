@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Average Surprise Sets the Unbreakable Floor on Lossless Compression — MacKay Information Theory</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">MacKay Information Theory</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:mackay-shannon-source-coding · information</div>
+      <h1>Why Average Surprise Sets the Unbreakable Floor on Lossless Compression</h1>
+      <p class="sd-lead">How short can you pack a message without losing a single detail?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> common, rare, short, label, clash</p>
+        <p>Give common outcomes a short label and rare outcomes a longer label. That saves space on average without causing two messages to clash. Even the cleverest labeling hits a hard floor set by how surprising the stream truly is. Pushing below that floor forces distinct messages to share one label.</p>
+        <p><strong>What flips the answer:</strong> If all outcomes are equally likely, every label must have the same length and no compression is possible.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Source coding assigns shorter binary codewords to frequent outcomes and longer codewords to rare outcomes according to log2(1/p).</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Matching codeword length to outcome probability removes wasted bits from predictable symbols while keeping every message uniquely decodable.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (information)</div><p>No lossless code can compress a stream below its true Shannon information content without making two distinct messages collide.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Morse code gives the common letter E a single dot and the rare letter Q four marks, so telegrams stay short without losing a single letter.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If every symbol in a stream is equally likely and independent, variable-length coding cannot beat fixed-width binary labels.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Packing a suitcase by putting everyday shirts on top in small rolls while keeping heavy winter boots in a larger corner.</p>
+        <p><strong>What the analogy does not preserve:</strong> Physical suitcases have fixed volume regardless of how often you wear each shirt, whereas coding saves bits specifically across repeated transmissions.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A weather buoy transmits &#x27;calm&#x27; 90% of the time and three rare storm alerts 10% of the time. Why does a fixed 2-bit code waste battery compared to a variable-length code?</p>
+        <p><strong>Same mechanism:</strong> Assigning a 1-bit label to &#x27;calm&#x27; exploits skewed probability while remaining lossless.</p>
+        <p><strong>Strong answer:</strong> Assigns 1 bit to &#x27;calm&#x27; and longer prefix-free codes to storm alerts, cutting average bits per transmission close to the source information floor.</p>
+        <p><strong>Partial answer:</strong> Notes &#x27;calm&#x27; should get a shorter code but forgets prefix-free decodability.</p>
+        <p><strong>Misconception:</strong> Believes any file can always be compressed further by running a compressor twice.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Shannon entropy H(X)</strong></td><td>The average surprise per symbol, setting the minimum average bits needed for lossless coding.</td></tr><tr><td><strong>Prefix-free (Huffman) code</strong></td><td>A variable-length codebook where no valid label is the start of another label, preventing clashes.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/ch04_source_coding_entropy.txt</code> (SHA-256: <code>d1ca801337d589b5...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers discrete memoryless lossless compression from MacKay Ch. 4; lossy rate-distortion allows lower bitrates by accepting distortion.</p>
+        <ul><li><code>raw-material/sources/ch04_source_coding_entropy.txt: Chapter 4 The Source Coding Theorem</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>David MacKay: Information Theory, Pattern Recognition, and Neural Networks</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

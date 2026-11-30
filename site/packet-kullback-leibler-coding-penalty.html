@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Using the Wrong Probability Model Costs Exact Extra Bits per Symbol — MacKay Information Theory</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">MacKay Information Theory</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:mackay-kl-coding-penalty · information</div>
+      <h1>Why Using the Wrong Probability Model Costs Exact Extra Bits per Symbol</h1>
+      <p class="sd-lead">What exact price do you pay when your beliefs about how often events happen are wrong?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> guess, truth, extra, cost, zero</p>
+        <p>When you design short labels around your guess instead of the truth, common real events accidentally get long labels. That mistake adds a strict extra cost to every message you send. The extra cost can never drop below zero, and it reaches zero only when your guess matches the truth.</p>
+        <p><strong>What flips the answer:</strong> If your guess claims a real event is impossible, the coding cost explodes to infinity the first time that event occurs.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Relative entropy measures the exact extra bits per symbol paid when designing a code for an assumed distribution Q instead of the true distribution P.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Framing model mismatch as wasted coding length proves the penalty is always non-negative and zero if and only if Q matches P everywhere.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (information)</div><p>Cross-entropy loss in machine learning is literally the average message length under your model&#x27;s codebook, tying statistical learning directly to compression limits.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Using a French Morse code table to send English text: the message still arrives intact, but every page takes extra dots and dashes because common English letters got long French codes.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If an assumed model Q assigns zero probability to an event that actually occurs under P, the coding penalty jumps to infinity rather than staying small.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Organizing a toolbelt assuming you mostly use a wrench, when the job actually requires a screwdriver on every bolt.</p>
+        <p><strong>What the analogy does not preserve:</strong> Toolbelt reach time is symmetric in some layouts, whereas the bit penalty of mismatch is asymmetric: missing a real event costs far more than expecting a rare event that never happens.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A compression app trained on English news is used to compress Python source code. Why do file sizes jump even though the compressor is still lossless?</p>
+        <p><strong>Same mechanism:</strong> The codebook was tuned to English symbol frequencies Q rather than Python frequencies P, paying the exact mismatch bit penalty.</p>
+        <p><strong>Strong answer:</strong> Identifies that mismatched frequencies give common Python tokens overly long codes, adding a non-negative extra bit penalty per symbol.</p>
+        <p><strong>Partial answer:</strong> Says Python looks different from English without linking to codeword length mismatch.</p>
+        <p><strong>Misconception:</strong> Thinks a mismatched lossless compressor loses data or can accidentally beat the true source floor.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Kullback-Leibler divergence D(P||Q)</strong></td><td>The exact average extra bits per symbol wasted by coding truth P using model Q.</td></tr><tr><td><strong>Cross-entropy</strong></td><td>Total average bits per symbol equal to the true floor plus the mismatch penalty.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/ch04_source_coding_entropy.txt</code> (SHA-256: <code>d1ca801337d589b5...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers discrete relative entropy and Gibbs&#x27; inequality from MacKay Ch. 4; asymmetric between P and Q.</p>
+        <ul><li><code>raw-material/sources/ch04_source_coding_entropy.txt: Gibbs&#x27; inequality and relative entropy</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>David MacKay: Information Theory, Pattern Recognition, and Neural Networks</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:mackay-kl-coding-penalty",
+  "title": "Why Using the Wrong Probability Model Costs Exact Extra Bits per Symbol",
+  "kind": "textbook_chapter",
+  "provenance": {
+    "source": "raw-material/sources/ch04_source_coding_entropy.txt",
+    "inspection_scope": "selected_sections_read",
+    "sha256": "d1ca801337d589b518b48ab0ffec5c24b3a2328c235098ad99f969c73dd7eeac"
+  },
+  "why_ladder": {
+    "what_changed": "Relative entropy measures the exact extra bits per symbol paid when designing a code for an assumed distribution Q instead of the true distribution P.",
+    "why_it_helps": "Framing model mismatch as wasted coding length proves the penalty is always non-negative and zero if and only if Q matches P everywhere.",
+    "why_that_matters": "Cross-entropy loss in machine learning is literally the average message length under your model's codebook, tying statistical learning directly to compression limits.",
+    "fundamental_limit": "information",
+    "simple_picture": "Using a French Morse code table to send English text: the message still arrives intact, but every page takes extra dots and dashes because common English letters got long French codes.",
+    "disproof_test": "If an assumed model Q assigns zero probability to an event that actually occurs under P, the coding penalty jumps to infinity rather than staying small."
+  },
+  "mml": {
+    "question_and_purpose": "What exact price do you pay when your beliefs about how often events happen are wrong?",
+    "everyday_words": [
+      "guess",
+      "truth",
+      "extra",
+      "cost",
+      "zero"
+    ],
+    "layer_1_plain_answer": "When you design short labels around your guess instead of the truth, common real events accidentally get long labels. That mistake adds a strict extra cost to every message you send. The extra cost can never drop below zero, and it reaches zero only when your guess matches the truth.",
+    "answer_changing_condition": "If your guess claims a real event is impossible, the coding cost explodes to infinity the first time that event occurs.",
+    "familiar_situation": "Organizing a toolbelt assuming you mostly use a wrench, when the job actually requires a screwdriver on every bolt.",
+    "what_analogy_does_not_preserve": "Toolbelt reach time is symmetric in some layouts, whereas the bit penalty of mismatch is asymmetric: missing a real event costs far more than expecting a rare event that never happens.",
+    "transfer": {
+      "unfamiliar_puzzle": "A compression app trained on English news is used to compress Python source code. Why do file sizes jump even though the compressor is still lossless?",
+      "same_mechanism_note": "The codebook was tuned to English symbol frequencies Q rather than Python frequencies P, paying the exact mismatch bit penalty."
+    },
+    "rubric": {
+      "strong": "Identifies that mismatched frequencies give common Python tokens overly long codes, adding a non-negative extra bit penalty per symbol.",
+      "partial": "Says Python looks different from English without linking to codeword length mismatch.",
+      "misconception": "Thinks a mismatched lossless compressor loses data or can accidentally beat the true source floor."
+    },
+    "precise_terms": [
+      {
+        "term": "Kullback-Leibler divergence D(P||Q)",
+        "plain_meaning": "The exact average extra bits per symbol wasted by coding truth P using model Q."
+      },
+      {
+        "term": "Cross-entropy",
+        "plain_meaning": "Total average bits per symbol equal to the true floor plus the mismatch penalty."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/sources/ch04_source_coding_entropy.txt: Gibbs' inequality and relative entropy"
+      ],
+      "evidence_boundaries": "Covers discrete relative entropy and Gibbs' inequality from MacKay Ch. 4; asymmetric between P and Q.",
+      "verification_script": "experiments/run_all.py"
+    }
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

@@ -1,0 +1,91 @@
+{
+  "experiments": [
+    {
+      "id": "shannon_vs_huffman",
+      "title": "Experiment 1: Shannon Floor vs Huffman vs Fixed vs Mismatched Code",
+      "limit": "information",
+      "finding": "Huffman achieves 1.875 bits/symbol (matching Shannon floor 1.875), beating fixed-width (3.000) and uniform-guess coding (2.322).",
+      "chart_title": "Average Bits per Symbol (lower is better)",
+      "bars": [
+        {
+          "label": "Fixed-width (3-bit)",
+          "value": 3,
+          "display": "3.000 bits",
+          "highlight": false
+        },
+        {
+          "label": "Mismatched uniform guess",
+          "value": 2.322,
+          "display": "2.322 bits",
+          "highlight": false
+        },
+        {
+          "label": "Huffman code",
+          "value": 1.875,
+          "display": "1.875 bits",
+          "highlight": true
+        },
+        {
+          "label": "Shannon entropy floor H(X)",
+          "value": 1.875,
+          "display": "1.875 bits",
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "noisy_channel_codes",
+      "title": "Experiment 2: Noisy Channel (5% Flip Rate) \u2014 Rate vs Bit Error",
+      "limit": "information",
+      "finding": "At 5% bit-flip noise, Hamming(7,4) cuts bit error to 1.11% while keeping 4/7=57% rate, vs R3 repetition at 0.73% with only 33% rate.",
+      "chart_title": "Residual Bit Error Rate (%) at 5% Channel Noise (lower is better)",
+      "bars": [
+        {
+          "label": "Uncoded (rate 1.00)",
+          "value": 5.0,
+          "display": "5.00%",
+          "highlight": false
+        },
+        {
+          "label": "Repetition R3 (rate 0.33)",
+          "value": 0.725,
+          "display": "0.73%",
+          "highlight": false
+        },
+        {
+          "label": "Hamming(7,4) (rate 0.57)",
+          "value": 1.11,
+          "display": "1.11%",
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "bayesian_occams_razor",
+      "title": "Experiment 3: Marginal Evidence Automatically Prefers True Linear Model",
+      "limit": "sample_support",
+      "finding": "Log evidence peaks at degree-1 (-2.54), beating both underfit degree-0 (-93.44) and over-flexible degree-5 (-5.42) without a holdout set.",
+      "chart_title": "Relative Log Marginal Evidence Above Baseline (higher is better)",
+      "bars": [
+        {
+          "label": "Degree-0 (too simple)",
+          "value": 1.0,
+          "display": "log E = -93.44",
+          "highlight": false
+        },
+        {
+          "label": "Degree-1 (true linear)",
+          "value": 91.89,
+          "display": "log E = -2.54",
+          "highlight": true
+        },
+        {
+          "label": "Degree-5 (too flexible)",
+          "value": 89.02,
+          "display": "log E = -5.42",
+          "highlight": false
+        }
+      ]
+    }
+  ]
+}

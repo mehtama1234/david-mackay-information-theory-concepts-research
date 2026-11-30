@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:mackay-mcmc-sampling",
+  "title": "Why Guided Random Walks Beat Grid Search in High Dimensions",
+  "kind": "textbook_chapter",
+  "provenance": {
+    "source": "raw-material/sources/ch29_monte_carlo_mcmc.txt",
+    "inspection_scope": "selected_sections_read",
+    "sha256": "89bbad53fcf758c68a88c564b813f6216e924cde6905b3c3cbd7495e4d108e93"
+  },
+  "why_ladder": {
+    "what_changed": "Markov chain Monte Carlo proposes local moves and accepts or rejects them using the unnormalized density ratio, focusing samples on the typical set.",
+    "why_it_helps": "Evaluating ratios cancels the intractable normalizing constant and concentrates visits where probability mass actually lives instead of wasting evaluations on empty grid corners.",
+    "why_that_matters": "The number of grid points grows exponentially with dimension, making exhaustive grid integration physically impossible beyond a handful of variables.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Mapping the elevation of a mountain range by sending a hiker who prefers uphill steps and occasionally steps downhill, instead of measuring every square meter of an empty desert.",
+    "disproof_test": "If the target landscape has two high peaks separated by a deep zero-density canyon, a local random walk can get trapped on one peak and misestimate global averages."
+  },
+  "mml": {
+    "question_and_purpose": "How do you measure the average height of a hidden mountain range without visiting every square mile?",
+    "everyday_words": [
+      "grid",
+      "walk",
+      "hill",
+      "visit",
+      "ratio"
+    ],
+    "layer_1_plain_answer": "Checking every point on a fine grid explodes in size as soon as you add more directions. Instead, take a guided walk that compares the height ratio of a proposed step to your current spot. Always step uphill, and sometimes step downhill. Over time, your visits match the shape of the hill.",
+    "answer_changing_condition": "If two distant hills are separated by a deep flat valley, a short-step walk may never cross and will miss the second hill.",
+    "familiar_situation": "Surveying where shoppers spend time in a mall by following a shopper's path rather than placing a counter on every floor tile.",
+    "what_analogy_does_not_preserve": "A real shopper has changing personal goals, whereas the sampler follows a strict acceptance rule designed so long-run visit frequencies match the exact target density.",
+    "transfer": {
+      "unfamiliar_puzzle": "A physicist needs the average energy of 500 interacting magnets, which has 2^500 states. Why does flipping one spin at a time using energy ratios work when enumerating all states cannot?",
+      "same_mechanism_note": "Local ratio-based transitions sample the high-probability typical set without computing the impossible sum over all 2^500 states."
+    },
+    "rubric": {
+      "strong": "Explains that state count grows exponentially, while ratio-based local proposals cancel the normalizing sum and concentrate samples in high-probability regions.",
+      "partial": "Says sampling is faster than enumeration without explaining why ratios avoid the normalizing constant.",
+      "misconception": "Thinks only accepting uphill moves gives the right average."
+    },
+    "precise_terms": [
+      {
+        "term": "Metropolis-Hastings algorithm",
+        "plain_meaning": "A guided random walk that accepts or rejects proposed steps using the target density ratio."
+      },
+      {
+        "term": "Detailed balance",
+        "plain_meaning": "The symmetry condition guaranteeing that long-run visit frequencies equal the true target distribution."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/sources/ch29_monte_carlo_mcmc.txt: Chapter 29 Monte Carlo Methods"
+      ],
+      "evidence_boundaries": "Covers Metropolis sampling principles from MacKay Ch. 29; mixing time can still be slow in multimodal or tightly correlated spaces.",
+      "verification_script": "none"
+    }
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

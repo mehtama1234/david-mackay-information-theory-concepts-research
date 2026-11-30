@@ -1,0 +1,14 @@
+{
+  "files": {
+    "experiments.html": "7716ced46217a87524e18d39193971d785057db3f24127e0e9552e785ea1b9f1",
+    "index.html": "63df51a7dc1871ca0bbd9cd22da3f9323b7690e1218f8a12005fb6c3a8b8d0c5",
+    "packet-bayesian-occams-razor.html": "0db806232d34497af16f593796877b91c6486e558535aa763d08cc91d9fafa2e",
+    "packet-kullback-leibler-coding-penalty.html": "891bda112a6be063426ea3e213220f021101b64eca7f3c8f414dfda1b10760b1",
+    "packet-mcmc-high-dimensional-sampling.html": "4505e382bf3af228c9a407ad36b88c2f96cfa1b6735d1ad41da588079aa87799",
+    "packet-noisy-channel-capacity-coding.html": "cc92e271764e195219a8d30c020508125383f6faf7d7e5372917750a88b9fe40",
+    "packet-shannon-source-coding-limit.html": "5497e78b832a7cc355d260f5235e2e91b9a2827e006858032c25c507709557df",
+    "packet-variational-free-energy-bound.html": "46ad56fc41dcad7ae79fed7d8f7640f69780f8df2617e4dabbd81f934c6f10e7",
+    "reader.css": "8f93542a2dbec9e5918fa3e70fadcbccf3dc567144299d2aa50d0d5a3fdb962f",
+    "sources.html": "e1a6fb94006b3ade2f18509df6fc423b935ede0daf8054803693cf0ac186d2a2"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:mackay-shannon-source-coding",
+  "title": "Why Average Surprise Sets the Unbreakable Floor on Lossless Compression",
+  "kind": "textbook_chapter",
+  "provenance": {
+    "source": "raw-material/sources/ch04_source_coding_entropy.txt",
+    "inspection_scope": "selected_sections_read",
+    "sha256": "d1ca801337d589b518b48ab0ffec5c24b3a2328c235098ad99f969c73dd7eeac"
+  },
+  "why_ladder": {
+    "what_changed": "Source coding assigns shorter binary codewords to frequent outcomes and longer codewords to rare outcomes according to log2(1/p).",
+    "why_it_helps": "Matching codeword length to outcome probability removes wasted bits from predictable symbols while keeping every message uniquely decodable.",
+    "why_that_matters": "No lossless code can compress a stream below its true Shannon information content without making two distinct messages collide.",
+    "fundamental_limit": "information",
+    "simple_picture": "Morse code gives the common letter E a single dot and the rare letter Q four marks, so telegrams stay short without losing a single letter.",
+    "disproof_test": "If every symbol in a stream is equally likely and independent, variable-length coding cannot beat fixed-width binary labels."
+  },
+  "mml": {
+    "question_and_purpose": "How short can you pack a message without losing a single detail?",
+    "everyday_words": [
+      "common",
+      "rare",
+      "short",
+      "label",
+      "clash"
+    ],
+    "layer_1_plain_answer": "Give common outcomes a short label and rare outcomes a longer label. That saves space on average without causing two messages to clash. Even the cleverest labeling hits a hard floor set by how surprising the stream truly is. Pushing below that floor forces distinct messages to share one label.",
+    "answer_changing_condition": "If all outcomes are equally likely, every label must have the same length and no compression is possible.",
+    "familiar_situation": "Packing a suitcase by putting everyday shirts on top in small rolls while keeping heavy winter boots in a larger corner.",
+    "what_analogy_does_not_preserve": "Physical suitcases have fixed volume regardless of how often you wear each shirt, whereas coding saves bits specifically across repeated transmissions.",
+    "transfer": {
+      "unfamiliar_puzzle": "A weather buoy transmits 'calm' 90% of the time and three rare storm alerts 10% of the time. Why does a fixed 2-bit code waste battery compared to a variable-length code?",
+      "same_mechanism_note": "Assigning a 1-bit label to 'calm' exploits skewed probability while remaining lossless."
+    },
+    "rubric": {
+      "strong": "Assigns 1 bit to 'calm' and longer prefix-free codes to storm alerts, cutting average bits per transmission close to the source information floor.",
+      "partial": "Notes 'calm' should get a shorter code but forgets prefix-free decodability.",
+      "misconception": "Believes any file can always be compressed further by running a compressor twice."
+    },
+    "precise_terms": [
+      {
+        "term": "Shannon entropy H(X)",
+        "plain_meaning": "The average surprise per symbol, setting the minimum average bits needed for lossless coding."
+      },
+      {
+        "term": "Prefix-free (Huffman) code",
+        "plain_meaning": "A variable-length codebook where no valid label is the start of another label, preventing clashes."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/sources/ch04_source_coding_entropy.txt: Chapter 4 The Source Coding Theorem"
+      ],
+      "evidence_boundaries": "Covers discrete memoryless lossless compression from MacKay Ch. 4; lossy rate-distortion allows lower bitrates by accepting distortion.",
+      "verification_script": "experiments/run_all.py"
+    }
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}
