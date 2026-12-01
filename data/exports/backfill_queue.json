@@ -1,0 +1,74 @@
+{
+  "generated_at": "2026-12-01T00:22:25+00:00",
+  "domain_id": "david-mackay-information-theory-concepts-research",
+  "source_type": "course",
+  "drive_subfolder": "david-mackay-information-theory-concepts-research",
+  "files_scanned": 16,
+  "new_files": 16,
+  "changed_files": 0,
+  "unchanged_files": 0,
+  "existing_mml_packets": 0,
+  "cluster_count": 2,
+  "wave_size": 4,
+  "waves": [
+    {
+      "wave": 1,
+      "clusters": [
+        "raw-material",
+        "analysis"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "cluster": "raw-material",
+      "file_count": 9,
+      "new_or_changed": 9,
+      "total_kb": 434.3,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "raw-material/sources/ch01_intro_coding.txt",
+        "raw-material/sources/ch04_source_coding_entropy.txt",
+        "raw-material/sources/ch09_10_noisy_channel.txt",
+        "raw-material/sources/ch20_28_bayesian_occams_razor.txt",
+        "raw-material/sources/ch29_monte_carlo_mcmc.txt"
+      ],
+      "all_files": [
+        "raw-material/sources/ch01_intro_coding.txt",
+        "raw-material/sources/ch04_source_coding_entropy.txt",
+        "raw-material/sources/ch09_10_noisy_channel.txt",
+        "raw-material/sources/ch20_28_bayesian_occams_razor.txt",
+        "raw-material/sources/ch29_monte_carlo_mcmc.txt",
+        "raw-material/sources/ch33_variational_free_energy.txt",
+        "raw-material/sources/mackay-book-page.html",
+        "raw-material/sources/mackay-summary.html",
+        "raw-material/sources/mackay-videos.html"
+      ]
+    },
+    {
+      "cluster": "analysis",
+      "file_count": 7,
+      "new_or_changed": 7,
+      "total_kb": 24.9,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "analysis/why-ladder/INDEX.md",
+        "analysis/why-ladder/bayesian-occams-razor.md",
+        "analysis/why-ladder/kullback-leibler-coding-penalty.md",
+        "analysis/why-ladder/mcmc-high-dimensional-sampling.md",
+        "analysis/why-ladder/noisy-channel-capacity-coding.md"
+      ],
+      "all_files": [
+        "analysis/why-ladder/INDEX.md",
+        "analysis/why-ladder/bayesian-occams-razor.md",
+        "analysis/why-ladder/kullback-leibler-coding-penalty.md",
+        "analysis/why-ladder/mcmc-high-dimensional-sampling.md",
+        "analysis/why-ladder/noisy-channel-capacity-coding.md",
+        "analysis/why-ladder/shannon-source-coding-limit.md",
+        "analysis/why-ladder/variational-free-energy-bound.md"
+      ]
+    }
+  ]
+}
