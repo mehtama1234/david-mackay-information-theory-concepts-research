@@ -1,0 +1,88 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:variational-free-energy-bound",
+  "kind": "domain_synthesis",
+  "domain_id": "david-mackay-information-theory-concepts-research",
+  "title": "Why Fitting a Simpler Distribution Turns Hard Integration into Optimization",
+  "question_and_purpose": "How can you approximate a messy, uncomputable shape using a simple shape you can actually calculate?",
+  "prior_understanding": "general_curious_reader",
+  "everyday_words": [
+    "shape",
+    "simple",
+    "gap",
+    "bound",
+    "fit"
+  ],
+  "layer_1_plain_answer": "Adding up every corner of a wild high-dimensional shape takes longer than the age of the universe. Instead, pick a simple shape whose totals are easy to compute and adjust it to shrink the gap to the real target. Every improvement tightens a guaranteed bound on the true total. If the simple shape is too rigid, a permanent gap remains.",
+  "why_ladder": {
+    "what_changed": "Variational inference approximates an intractable posterior with a tractable family Q and minimizes the variational free energy.",
+    "why_it_helps": "Minimizing the free energy simultaneously shrinks the mismatch to the true posterior and gives a guaranteed lower bound on the intractable log evidence.",
+    "why_that_matters": "Exact marginalization requires summing over exponentially many hidden configurations, so turning integration into bounded optimization trades exactness for tractable runtime.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "Fitting the snugest rubber glove over a lumpy rock so you can estimate the rock's volume quickly, knowing your glove estimate always bounds the true shape.",
+    "disproof_test": "If the chosen tractable family Q cannot represent correlations between variables, the tightest fit systematically underestimates uncertainty even at the global optimum."
+  },
+  "familiar_situation": {
+    "example": "Estimating the area of an irregular lake by fitting the largest rectangle that stays cleanly inside the shoreline.",
+    "what_analogy_does_not_preserve": "A rectangle inside a lake gives a pure geometric area bound, whereas variational bounds balance average energy against spread so the approximation does not collapse to a single point."
+  },
+  "concepts": [
+    {
+      "word": "shape",
+      "meaning": "The true probability landscape across all hidden variables."
+    },
+    {
+      "word": "bound",
+      "meaning": "A guaranteed floor on the true log evidence that rises as the fit improves."
+    },
+    {
+      "word": "gap",
+      "meaning": "The remaining mismatch between the simple approximating family and the true posterior."
+    }
+  ],
+  "relationships": [
+    "Free energy equals negative log evidence plus the non-negative KL mismatch.",
+    "Restricting Q to factored families drops correlations and shrinks estimated marginal spread."
+  ],
+  "mechanism": [
+    "Choose a tractable family of distributions whose expectations factor cleanly.",
+    "Update each factor iteratively to minimize variational free energy.",
+    "Read off the resulting lower bound on log evidence and approximate marginals."
+  ],
+  "boundary": "Covers variational free energy from MacKay Ch. 33; tightness depends entirely on the expressiveness of the approximating family Q.",
+  "precise_terms": [
+    {
+      "term": "Variational free energy",
+      "plain_anchor": "The objective balancing expected energy and spread whose minimum tightens the bound on true evidence."
+    },
+    {
+      "term": "Mean-field approximation",
+      "plain_anchor": "A tractable family that assumes hidden variables are independent so expectations factor cleanly."
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/variational-free-energy-bound.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Covers variational free energy from MacKay Ch. 33; factored families cannot recover true posterior correlations.",
+    "source_sha256": "be2587093633a306e7dbd95106337032108ab32ff9956a41e7897dc2cfcc5c69",
+    "source_spans": [
+      "raw-material/sources/ch33_variational_free_energy.txt: Chapter 33 Variational Methods"
+    ],
+    "lab_script": "labs/lab06_variational_free_energy_bound.py"
+  },
+  "challenge": "Does minimizing variational free energy guarantee recovering the true posterior variance? No—under strong correlation, a factored mean-field family underestimates marginal variance.",
+  "transfer": {
+    "scenario": "A speech recognizer cannot sum over all possible hidden word alignments in real time. How does replacing the exact sum with a simpler factored family speed up decoding?",
+    "question": "Why does optimizing a factored family give a guaranteed bound, and what risk arises when hidden variables are strongly correlated?"
+  },
+  "rubric": {
+    "strong": "Explains that optimizing a tractable family avoids exponential summation while providing a lower bound on log evidence, at the cost of ignoring correlations and underestimating uncertainty.",
+    "partial": "Notes that a simpler family is faster to compute without mentioning the bound or variance-underestimation tradeoff.",
+    "misconception": "Assumes minimizing the bound always recovers the exact true posterior."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

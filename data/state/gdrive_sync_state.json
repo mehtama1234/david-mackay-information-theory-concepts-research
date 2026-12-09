@@ -5,64 +5,94 @@
     "bayesian-occams-razor-clean-writeup.md": {
       "id": "1kLmSWX69TKzD_nBH-SmsLC8hgVYuQb2hhtsQRt7lUu0",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:37+00:00"
+      "updated_at": "2026-12-09T16:32:56+00:00"
     },
     "bayesian-occams-razor-notebooklm-source.md": {
       "id": "14_6dzrTJRE9VV-aTJqZmqlbOONmc9uXiexmE5Y0PsQE",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:39+00:00"
+      "updated_at": "2026-12-09T16:32:58+00:00"
     },
     "mcmc-high-dimensional-sampling-clean-writeup.md": {
       "id": "1-GiicEYsjGVkpCDZl6fJXAoQUVJiq1yzD2fR_bm2YaM",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:42+00:00"
+      "updated_at": "2026-12-09T16:33:05+00:00"
     },
     "mcmc-high-dimensional-sampling-notebooklm-source.md": {
       "id": "1DhRzVbcnfyc61f9r64wsWnMLo-7qGaEQhqaI2VpzWSE",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:45+00:00"
+      "updated_at": "2026-12-09T16:33:08+00:00"
     },
     "noisy-channel-capacity-coding-clean-writeup.md": {
       "id": "18yR1--VjcsA9E4Nnh7TKZbcfY0BL44x2iCQ74rwSGrE",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:48+00:00"
+      "updated_at": "2026-12-09T16:33:10+00:00"
     },
     "noisy-channel-capacity-coding-notebooklm-source.md": {
       "id": "1rQDKURl9eGf0mE-wNFi-MMtgV1H77eciN4SB1O4JdS0",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:50+00:00"
+      "updated_at": "2026-12-09T16:33:12+00:00"
     },
     "shannon-source-coding-limit-clean-writeup.md": {
       "id": "1ILmgKZFMTSLtcQfoLZi1CjKJ91FlD7RWNUc6r85aQpU",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:53+00:00"
+      "updated_at": "2026-12-09T16:33:14+00:00"
     },
     "shannon-source-coding-limit-notebooklm-source.md": {
       "id": "1DZK3ufb2f279Z0JvOpK-f7jljrzpWtJFrjPkJKG_aMY",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:56+00:00"
+      "updated_at": "2026-12-09T16:33:16+00:00"
     },
     "bayesian-occams-razor-podcast-prompt.txt": {
       "id": "13Sbl5aUZd8UoXYvbFDnMK2GYImGBllzM",
       "as_gdoc": false,
-      "updated_at": "2026-12-09T16:17:57+00:00"
+      "updated_at": "2026-12-09T16:33:23+00:00"
     },
     "mcmc-high-dimensional-sampling-podcast-prompt.txt": {
       "id": "1TcAkcZO7JiSqQeNgl_CJo6OuxdzABzab",
       "as_gdoc": false,
-      "updated_at": "2026-12-09T16:17:57+00:00"
+      "updated_at": "2026-12-09T16:33:24+00:00"
     },
     "noisy-channel-capacity-coding-podcast-prompt.txt": {
       "id": "19EujMVkWa_C-ZclnQhIzsmArahwBmcgt",
       "as_gdoc": false,
-      "updated_at": "2026-12-09T16:17:58+00:00"
+      "updated_at": "2026-12-09T16:33:25+00:00"
     },
     "shannon-source-coding-limit-podcast-prompt.txt": {
       "id": "1UWehemu5PFK_Bw_4NWGHsFfNlnyJ4ElJ",
       "as_gdoc": false,
-      "updated_at": "2026-12-09T16:17:59+00:00"
+      "updated_at": "2026-12-09T16:33:26+00:00"
+    },
+    "kullback-leibler-coding-penalty-clean-writeup.md": {
+      "id": "1ieMy__AFnedMsz8WyyLB7VmLZhU5AXqEmZ6GDSvpjL4",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:33:01+00:00"
+    },
+    "kullback-leibler-coding-penalty-notebooklm-source.md": {
+      "id": "1v2MbGLSWzTW5rXyr-kr5kuwer8NeqkMnpXJL6OGA4Yc",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:33:03+00:00"
+    },
+    "variational-free-energy-bound-clean-writeup.md": {
+      "id": "1PKPp51m9ng9gKQ5-6TsUAV53Ekv7nuwtgvH7oclB-Ks",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:33:19+00:00"
+    },
+    "variational-free-energy-bound-notebooklm-source.md": {
+      "id": "1uGkrWG8_GM6sehzpyWfn0rvppwHwKLDtz_1BTgEUhfA",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:33:22+00:00"
+    },
+    "kullback-leibler-coding-penalty-podcast-prompt.txt": {
+      "id": "18sSGM9MAoL6N8awKQrUZSkqHOGwR_AR-",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:33:23+00:00"
+    },
+    "variational-free-energy-bound-podcast-prompt.txt": {
+      "id": "1JHqUWezZX8SgAk-zS316Ha-FC_19dFFp",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:33:27+00:00"
     }
   },
   "subfolder_url": "https://drive.google.com/drive/folders/1MCPWvuFA7HjNG_D3CiY8kPHKdkpWG-Rf",
-  "updated_at": "2026-12-09T16:17:59+00:00"
+  "updated_at": "2026-12-09T16:33:27+00:00"
 }

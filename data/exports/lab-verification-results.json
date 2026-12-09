@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T16:17:20+00:00",
-  "labs_passed": 4,
+  "generated_at": "2026-12-09T16:32:05+00:00",
+  "labs_passed": 6,
   "labs": [
     {
       "lab_id": "lab01_shannon_source_coding_limit",
@@ -56,6 +56,110 @@
         "true_cov_xy": 0.8
       },
       "takeaway": "Metropolis-Hastings recovers the correlated distribution's mean, variance, and covariance using only unnormalized density ratios."
+    },
+    {
+      "lab_id": "lab05_kullback_leibler_coding_penalty",
+      "topic": "Kullback-Leibler Coding Penalty",
+      "fundamental_limit": "information",
+      "metrics": {
+        "true_entropy_bits": 1.485475,
+        "kl_exact_match": 0.0,
+        "kl_p_to_q": 0.322882,
+        "kl_q_to_p": 0.279586,
+        "asymmetry_gap": 0.043296,
+        "sweep_summary": [
+          {
+            "q_rare": 0.2,
+            "cross_entropy_bits": 1.485475,
+            "kl_penalty_bits": 0.0,
+            "support_failure": false
+          },
+          {
+            "q_rare": 0.1,
+            "cross_entropy_bits": 1.549535,
+            "kl_penalty_bits": 0.06406,
+            "support_failure": false
+          },
+          {
+            "q_rare": 0.01,
+            "cross_entropy_bits": 2.103918,
+            "kl_penalty_bits": 0.618443,
+            "support_failure": false
+          },
+          {
+            "q_rare": 0.001,
+            "cross_entropy_bits": 2.757859,
+            "kl_penalty_bits": 1.272383,
+            "support_failure": false
+          },
+          {
+            "q_rare": 0.0,
+            "cross_entropy_bits": "inf",
+            "kl_penalty_bits": "inf",
+            "support_failure": true
+          }
+        ]
+      },
+      "takeaway": "Mismatched codes pay exact non-negative extra bits D_KL(P||Q) above H(P), and assigning Q=0 to a positive-probability event triggers infinite coding penalty."
+    },
+    {
+      "lab_id": "lab06_variational_free_energy_bound",
+      "topic": "Variational Free Energy Bound",
+      "fundamental_limit": "waiting_or_movement",
+      "metrics": {
+        "exact_at_rho_0_kl_gap": -0.0,
+        "elbo_always_le_log_z": true,
+        "kl_gap_at_rho_0_98": 1.614463,
+        "mean_field_var_at_rho_0_98": 0.0396,
+        "sweep_summary": [
+          {
+            "rho": 0.0,
+            "log_z": 1.837877,
+            "elbo": 1.837877,
+            "kl_gap": -0.0,
+            "true_marginal_var": 1.0,
+            "mean_field_var": 1.0,
+            "bound_holds": true
+          },
+          {
+            "rho": 0.3,
+            "log_z": 1.790722,
+            "elbo": 1.743566,
+            "kl_gap": 0.047155,
+            "true_marginal_var": 1.0,
+            "mean_field_var": 0.91,
+            "bound_holds": true
+          },
+          {
+            "rho": 0.6,
+            "log_z": 1.614734,
+            "elbo": 1.39159,
+            "kl_gap": 0.223144,
+            "true_marginal_var": 1.0,
+            "mean_field_var": 0.64,
+            "bound_holds": true
+          },
+          {
+            "rho": 0.9,
+            "log_z": 1.007511,
+            "elbo": 0.177146,
+            "kl_gap": 0.830366,
+            "true_marginal_var": 1.0,
+            "mean_field_var": 0.19,
+            "bound_holds": true
+          },
+          {
+            "rho": 0.98,
+            "log_z": 0.223414,
+            "elbo": -1.391049,
+            "kl_gap": 1.614463,
+            "true_marginal_var": 1.0,
+            "mean_field_var": 0.0396,
+            "bound_holds": true
+          }
+        ]
+      },
+      "takeaway": "Variational ELBO always lower-bounds log Z, hitting zero gap at rho=0, but as correlation approaches 1.0 the factored mean-field variance collapses toward zero."
     }
   ]
 }
