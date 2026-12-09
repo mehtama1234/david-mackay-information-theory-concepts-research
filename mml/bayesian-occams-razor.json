@@ -1,0 +1,88 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:bayesian-occams-razor",
+  "kind": "domain_synthesis",
+  "domain_id": "david-mackay-information-theory-concepts-research",
+  "title": "Why Automatic Occam's Razor Penalizes Over-Flexible Models Without Ad-Hoc Tweaks",
+  "question_and_purpose": "Why should a simple explanation beat a complicated one when both fit the data we have?",
+  "prior_understanding": "general_curious_reader",
+  "everyday_words": [
+    "budget",
+    "guess",
+    "spread",
+    "credit",
+    "simple"
+  ],
+  "layer_1_plain_answer": "Every model has a fixed total probability budget of one to spread over all outcomes it predicts. A complicated model can guess almost any pattern, so it spreads that budget thinly. A simple model concentrates its budget on a narrow set of outcomes and earns more credit when the data lands there. If the data falls outside what the simple model can predict, the simple model earns almost zero credit and the richer model wins.",
+  "why_ladder": {
+    "what_changed": "Model comparison integrates the likelihood over all allowed settings of a model (the marginal evidence) instead of comparing only each model's single best-fit peak.",
+    "why_it_helps": "A model that can predict every conceivable dataset must spread its total probability mass thinly over all of them, giving lower probability to the one dataset actually observed.",
+    "why_that_matters": "With finite data, judging models solely by peak fit always crowns the most complex curve and fails on fresh observations.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "A weather forecaster who predicts 'rain or shine or snow' is never completely wrong, but earns less credit on a rainy day than a forecaster who bet specifically on rain.",
+    "disproof_test": "If the true pattern really requires extra complexity and enough data is collected, the simpler model's prediction probability collapses and the richer model wins the evidence integral."
+  },
+  "familiar_situation": {
+    "example": "Betting $100 on one horse pays far more if it wins than spreading $1 across all hundred horses in the race.",
+    "what_analogy_does_not_preserve": "Racetrack odds are set by a bookmaker, whereas probability conservation is an exact mathematical identity over all possible datasets."
+  },
+  "concepts": [
+    {
+      "word": "budget",
+      "meaning": "The fixed total probability of 1.0 a model must distribute across all possible datasets."
+    },
+    {
+      "word": "spread",
+      "meaning": "How thinly a flexible model dilutes its probability across many patterns."
+    },
+    {
+      "word": "credit",
+      "meaning": "The marginal probability a model actually earns on the observed data."
+    }
+  ],
+  "relationships": [
+    "Greater parameter flexibility spreads predictive probability over more datasets.",
+    "Probability conservation forces wider-spreading models to assign lower evidence to any single observed dataset."
+  ],
+  "mechanism": [
+    "List all plausible parameter values allowed by the model prior.",
+    "Average the data likelihood across that entire parameter volume.",
+    "Compare models by their averaged evidence rather than their single best-fit peak."
+  ],
+  "boundary": "Covers marginal evidence from MacKay Ch. 28; results depend on choosing sensible prior ranges over model settings.",
+  "precise_terms": [
+    {
+      "term": "Marginal likelihood (model evidence)",
+      "plain_anchor": "The average probability a model assigns to the observed dataset across all its plausible internal settings."
+    },
+    {
+      "term": "Occam factor",
+      "plain_anchor": "The automatic volume ratio penalizing how much a model's parameter space had to shrink to fit the data."
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/bayesian-occams-razor.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Covers marginal evidence from MacKay Ch. 28; results depend on choosing sensible prior ranges over model settings.",
+    "source_sha256": "b7c7029ae7f229a2aee4c22cbc32c002d94587ce70447881b6b96c2b8ad641f4",
+    "source_spans": [
+      "raw-material/sources/ch20_28_bayesian_occams_razor.txt: Chapter 28 Model Comparison and Occam's Razor"
+    ],
+    "lab_script": "labs/lab03_bayesian_occams_razor.py"
+  },
+  "challenge": "Does Bayesian Occam's razor unfairly block complex models even when reality is complex? No: once data falls outside the simple model's range, its likelihood collapses and the complex model wins.",
+  "transfer": {
+    "scenario": "Two doctors explain a patient's fever: Doctor A predicts one specific infection with exact symptoms; Doctor B lists twenty possible causes. All of Doctor A's predicted symptoms appear. Who gets stronger evidential support?",
+    "question": "Which doctor earns stronger evidential support on the observed symptoms, and what new observation would flip the winner?"
+  },
+  "rubric": {
+    "strong": "Explains that total predictive probability is conserved, so Doctor A's narrower prediction earns higher evidence when confirmed.",
+    "partial": "Says simpler explanations are preferable by taste without invoking probability conservation.",
+    "misconception": "Thinks the more complex hypothesis always wins because it can match every observation equally well."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

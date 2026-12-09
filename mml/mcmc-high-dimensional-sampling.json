@@ -1,0 +1,88 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:mcmc-high-dimensional-sampling",
+  "kind": "domain_synthesis",
+  "domain_id": "david-mackay-information-theory-concepts-research",
+  "title": "Why Guided Random Walks Beat Grid Search in High Dimensions",
+  "question_and_purpose": "How do you measure the average height of a hidden mountain range without visiting every square mile?",
+  "prior_understanding": "general_curious_reader",
+  "everyday_words": [
+    "grid",
+    "walk",
+    "hill",
+    "visit",
+    "ratio"
+  ],
+  "layer_1_plain_answer": "Checking every point on a fine grid explodes in size as soon as you add more directions. Instead, take a guided walk that compares the height ratio of a proposed step to your current spot. Always step uphill, and sometimes step downhill. Over time, your visits match the shape of the hill. If two distant hills are separated by a deep flat valley, a short-step walk may never cross and will miss the second hill.",
+  "why_ladder": {
+    "what_changed": "Markov chain Monte Carlo proposes local moves and accepts or rejects them using the unnormalized density ratio, focusing samples on the typical set.",
+    "why_it_helps": "Evaluating ratios cancels the intractable normalizing constant and concentrates visits where probability mass actually lives instead of wasting evaluations on empty grid corners.",
+    "why_that_matters": "The number of grid points grows exponentially with dimension, making exhaustive grid integration physically impossible beyond a handful of variables.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Mapping the elevation of a mountain range by sending a hiker who prefers uphill steps and occasionally steps downhill, instead of measuring every square meter of an empty desert.",
+    "disproof_test": "If the target landscape has two high peaks separated by a deep zero-density canyon, a local random walk can get trapped on one peak and misestimate global averages."
+  },
+  "familiar_situation": {
+    "example": "Surveying where shoppers spend time in a mall by following a shopper's path rather than placing a counter on every floor tile.",
+    "what_analogy_does_not_preserve": "A real shopper has changing personal goals, whereas the sampler follows a strict acceptance rule designed so long-run visit frequencies match the exact target density."
+  },
+  "concepts": [
+    {
+      "word": "grid",
+      "meaning": "A uniform lattice whose point count explodes exponentially with dimension."
+    },
+    {
+      "word": "walk",
+      "meaning": "A sequence of local random steps guided by height ratios."
+    },
+    {
+      "word": "ratio",
+      "meaning": "Comparing two unnormalized heights so the unknown total volume cancels out."
+    }
+  ],
+  "relationships": [
+    "Density ratios cancel the intractable normalizing constant Z.",
+    "Detailed balance ensures long-run visit frequencies match the target distribution."
+  ],
+  "mechanism": [
+    "Propose a small random step from the current state.",
+    "Compute the ratio of unnormalized target density at the proposed vs current state.",
+    "Accept uphill moves always and downhill moves with probability equal to that ratio."
+  ],
+  "boundary": "Covers Metropolis sampling principles from MacKay Ch. 29; mixing time can still be slow in multimodal or tightly correlated spaces.",
+  "precise_terms": [
+    {
+      "term": "Metropolis-Hastings algorithm",
+      "plain_anchor": "A guided random walk that accepts or rejects proposed steps using the target density ratio."
+    },
+    {
+      "term": "Detailed balance",
+      "plain_anchor": "The symmetry condition guaranteeing that long-run visit frequencies equal the true target distribution."
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/mcmc-high-dimensional-sampling.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Covers Metropolis sampling principles from MacKay Ch. 29; mixing time can still be slow in multimodal or tightly correlated spaces.",
+    "source_sha256": "4317f9b648b08352fa76bd8aa1479cbad832fb8720d7356afc14af81d35e2c09",
+    "source_spans": [
+      "raw-material/sources/ch29_monte_carlo_mcmc.txt: Chapter 29 Monte Carlo Methods"
+    ],
+    "lab_script": "labs/lab04_mcmc_high_dimensional_sampling.py"
+  },
+  "challenge": "Why not accept only uphill moves to find the peak faster? Accepting only uphill moves collapses onto the mode and fails to measure the true volume and average of the distribution.",
+  "transfer": {
+    "scenario": "A physicist needs the average energy of 500 interacting magnets, which has 2^500 states. Why does flipping one spin at a time using energy ratios work when enumerating all states cannot?",
+    "question": "Why does local ratio sampling succeed on 500 spins where enumeration fails, and what landscape feature can still trap it?"
+  },
+  "rubric": {
+    "strong": "Explains that state count grows exponentially, while ratio-based local proposals cancel the normalizing sum and concentrate samples in high-probability regions.",
+    "partial": "Says sampling is faster than enumeration without explaining why ratios avoid the normalizing constant.",
+    "misconception": "Thinks only accepting uphill moves gives the right average."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

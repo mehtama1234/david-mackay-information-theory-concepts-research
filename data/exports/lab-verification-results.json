@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-12-09T16:17:20+00:00",
+  "labs_passed": 4,
+  "labs": [
+    {
+      "lab_id": "lab01_shannon_source_coding_limit",
+      "topic": "Shannon Source Coding Limit",
+      "fundamental_limit": "information",
+      "metrics": {
+        "shannon_entropy_bits": 0.6175,
+        "huffman_avg_bits": 1.15,
+        "fixed_width_bits": 2.0,
+        "kraft_sum": 1.0,
+        "bitrate_savings_pct": 42.5
+      },
+      "takeaway": "Skewed probabilities let prefix-free codes approach Shannon entropy H(X) while Kraft's inequality blocks lossless compression below H(X)."
+    },
+    {
+      "lab_id": "lab02_noisy_channel_capacity_coding",
+      "topic": "Noisy Channel Capacity & Block Coding",
+      "fundamental_limit": "information",
+      "metrics": {
+        "bsc_flip_prob": 0.05,
+        "channel_capacity_C": 0.7136,
+        "rep3_rate": 0.3333,
+        "hamming74_rate": 0.5714,
+        "rep3_block_err": 0.0073,
+        "hamming74_block_err": 0.0444,
+        "hamming74_mc_err": 0.0424
+      },
+      "takeaway": "Hamming(7,4) achieves 1.71x the data rate of 3-bit repetition while correcting every 1-bit flip below Shannon capacity C."
+    },
+    {
+      "lab_id": "lab03_bayesian_occams_razor",
+      "topic": "Bayesian Occam's Razor",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "h1_max_log_lik": 7.947,
+        "h2_max_log_lik": 7.947,
+        "h1_evidence": 942.525215,
+        "h2_evidence": 134.646459,
+        "bayes_factor_h1_over_h2": 7.0
+      },
+      "takeaway": "Even when H1 and H2 have identical peak fit, H1 wins by 7.0x in marginal evidence because H2 spreads prior probability over unused complexity."
+    },
+    {
+      "lab_id": "lab04_mcmc_high_dimensional_sampling",
+      "topic": "MCMC High-Dimensional Sampling",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "samples_kept": 12000,
+        "acceptance_rate": 0.4792,
+        "est_mean_x": 0.0892,
+        "est_var_x": 0.9521,
+        "est_cov_xy": 0.7559,
+        "true_cov_xy": 0.8
+      },
+      "takeaway": "Metropolis-Hastings recovers the correlated distribution's mean, variance, and covariance using only unnormalized density ratios."
+    }
+  ]
+}

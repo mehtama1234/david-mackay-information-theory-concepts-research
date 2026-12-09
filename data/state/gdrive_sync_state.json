@@ -1,0 +1,68 @@
+{
+  "root_folder_id": "1QJhgTUV1xJFXwEN8HOiIeI6eON80WCmu",
+  "subfolder_id": "1MCPWvuFA7HjNG_D3CiY8kPHKdkpWG-Rf",
+  "files": {
+    "bayesian-occams-razor-clean-writeup.md": {
+      "id": "1kLmSWX69TKzD_nBH-SmsLC8hgVYuQb2hhtsQRt7lUu0",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:17:37+00:00"
+    },
+    "bayesian-occams-razor-notebooklm-source.md": {
+      "id": "14_6dzrTJRE9VV-aTJqZmqlbOONmc9uXiexmE5Y0PsQE",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:17:39+00:00"
+    },
+    "mcmc-high-dimensional-sampling-clean-writeup.md": {
+      "id": "1-GiicEYsjGVkpCDZl6fJXAoQUVJiq1yzD2fR_bm2YaM",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:17:42+00:00"
+    },
+    "mcmc-high-dimensional-sampling-notebooklm-source.md": {
+      "id": "1DhRzVbcnfyc61f9r64wsWnMLo-7qGaEQhqaI2VpzWSE",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:17:45+00:00"
+    },
+    "noisy-channel-capacity-coding-clean-writeup.md": {
+      "id": "18yR1--VjcsA9E4Nnh7TKZbcfY0BL44x2iCQ74rwSGrE",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:17:48+00:00"
+    },
+    "noisy-channel-capacity-coding-notebooklm-source.md": {
+      "id": "1rQDKURl9eGf0mE-wNFi-MMtgV1H77eciN4SB1O4JdS0",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:17:50+00:00"
+    },
+    "shannon-source-coding-limit-clean-writeup.md": {
+      "id": "1ILmgKZFMTSLtcQfoLZi1CjKJ91FlD7RWNUc6r85aQpU",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:17:53+00:00"
+    },
+    "shannon-source-coding-limit-notebooklm-source.md": {
+      "id": "1DZK3ufb2f279Z0JvOpK-f7jljrzpWtJFrjPkJKG_aMY",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:17:56+00:00"
+    },
+    "bayesian-occams-razor-podcast-prompt.txt": {
+      "id": "13Sbl5aUZd8UoXYvbFDnMK2GYImGBllzM",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:17:57+00:00"
+    },
+    "mcmc-high-dimensional-sampling-podcast-prompt.txt": {
+      "id": "1TcAkcZO7JiSqQeNgl_CJo6OuxdzABzab",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:17:57+00:00"
+    },
+    "noisy-channel-capacity-coding-podcast-prompt.txt": {
+      "id": "19EujMVkWa_C-ZclnQhIzsmArahwBmcgt",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:17:58+00:00"
+    },
+    "shannon-source-coding-limit-podcast-prompt.txt": {
+      "id": "1UWehemu5PFK_Bw_4NWGHsFfNlnyJ4ElJ",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:17:59+00:00"
+    }
+  },
+  "subfolder_url": "https://drive.google.com/drive/folders/1MCPWvuFA7HjNG_D3CiY8kPHKdkpWG-Rf",
+  "updated_at": "2026-12-09T16:17:59+00:00"
+}
