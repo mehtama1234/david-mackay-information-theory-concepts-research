@@ -5,7 +5,7 @@
 - **Primary Sources:**
   - `raw-material/sources/ch09_10_noisy_channel.txt` (SHA-256: `2f8dd3e728aa71682b54c6a3a5623eb6e8169d3d59e01c910eec1f328333daf1`, `inspection_scope: selected_sections_read`)
   - `raw-material/sources/ch01_intro_coding.txt` (SHA-256 verified local file)
-- **Promoted Why-Ladder:** `analysis/why-ladder/noisy-channel-capacity-coding.json`
+- **Related Mechanism Brief:** `analysis/why-ladder/noisy-channel-capacity-coding.json`
 - **Fundamental Limit:** `information`
 
 ## Why Do Shared Parity Blocks Fix Noise Without Driving Data Speed to Zero?

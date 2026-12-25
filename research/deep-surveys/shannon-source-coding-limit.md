@@ -3,7 +3,7 @@
 - **review_status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 - **Domain:** Information Theory, Inference & Learning (MacKay)
 - **Primary Source:** `raw-material/sources/ch04_source_coding_entropy.txt` (SHA-256: `d1ca801337d589b518b48ab0ffec5c24b3a2328c235098ad99f969c73dd7eeac`, `inspection_scope: selected_sections_read`)
-- **Promoted Why-Ladder:** `analysis/why-ladder/shannon-source-coding-limit.json`
+- **Related Mechanism Brief:** `analysis/why-ladder/shannon-source-coding-limit.json`
 - **Fundamental Limit:** `information`
 
 ## Why Can Shortening Frequent Messages Shrink File Size Without Losing a Single Bit—and Why Does Compression Stop at Entropy?

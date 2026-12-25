@@ -3,7 +3,7 @@
 - **review_status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 - **Domain:** Information Theory, Inference & Learning (MacKay)
 - **Primary Source:** `raw-material/sources/ch20_28_bayesian_occams_razor.txt` (SHA-256: `858ed697561bb892ee64c37149a67188618800042bffdbd1fec299131aa2b171`, `inspection_scope: selected_sections_read`)
-- **Promoted Why-Ladder:** `analysis/why-ladder/bayesian-occams-razor.json`
+- **Related Mechanism Brief:** `analysis/why-ladder/bayesian-occams-razor.json`
 - **Fundamental Limit:** `sample_support`
 
 ## Why Does a Simpler Explanation Win Even When a Flexible Model Matches the Data Just as Well?

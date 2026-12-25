@@ -1,14 +1,23 @@
 {
   "files": {
-    "earlier-index.html": "61c7d21c5ce3786c93fcbfa85bb762743fc56664248c5b73f85445afe6cd641c",
-    "earlier-sources.html": "a2467c425ec445a9f5d2a67fb4bfca7126c4da0b438bdfc4a0eb1d210da1de8c",
-    "experiments.html": "230d44fce6cf4fecae12b0d2660c003005bef9d19e53de57cc416d5af30dd799",
-    "packet-bayesian-occams-razor.html": "f3ba2690fab83f430dd0591df5bb8749ca23fc3611e18fb814e2f1b513692a8a",
-    "packet-kullback-leibler-coding-penalty.html": "ede059e450c86d8a6ea4eb7fb91d7659940ecdcbd790c15f18e9b5cd5459fd1d",
-    "packet-mcmc-high-dimensional-sampling.html": "52f52ff1991077cd75095e6146b88487690c88645a4bbfb5e40c107988772c02",
-    "packet-noisy-channel-capacity-coding.html": "394c05f40519b5d689b84881e44cd61116e2692cb2edd45eff853f53157fa72e",
-    "packet-shannon-source-coding-limit.html": "d8f470a7e3cfa38fc7d66614b90aa1b62658f2f74a5e43630315b6927249c66b",
-    "packet-variational-free-energy-bound.html": "3a7331c8d3d4c1b0f0f5ced9c8b1bfe44ad2cff6ad9641ec09d6297ae67bd59a",
-    "reader.css": "8f93542a2dbec9e5918fa3e70fadcbccf3dc567144299d2aa50d0d5a3fdb962f"
+    "earlier-index.html": "15b8ebd8f52e5d14086f5fc360550d308318e0871d4389c97dea861442acb372",
+    "earlier-sources.html": "b3e828025ab6704c60f066be1d54998fa4a8f410ab409cb4e9372ae674787a3e",
+    "experiments.html": "f18c38552e0abb9418bfb34b55ea2f904d1bca7ee9ebeff40a3d5942a53bc450",
+    "index.html": "01db6ac35990725ebadd25d8c4acd513d7010a96721b9d6d4ca91fb68da99aab",
+    "learn.html": "697ca30f469d571ddd68e64d69adbde1af810136abcd530132144225aabd5988",
+    "packet-bayesian-occams-razor.html": "38a820a0024de23ae6cd7bdc194fac7960b3b4aa539ab31dcc74aa8592b71dd6",
+    "packet-kullback-leibler-coding-penalty.html": "31b671eb7198782c28501159dcfd1fcde6822490af8ec552ac26b3441a5b947a",
+    "packet-mcmc-high-dimensional-sampling.html": "c1cf190825ad833480fa96f7e223f5376d69a65aefe31ac3ae7919c80fd36474",
+    "packet-noisy-channel-capacity-coding.html": "d6f63e158e8e7da42d9b62780c3ad9a16ed7123993d625d3f422749f1887a4f7",
+    "packet-shannon-source-coding-limit.html": "e795b448da0e1319e12995b9feee87ec48fdbb58d10ec1f87056652b0ed8926b",
+    "packet-variational-free-energy-bound.html": "6f4db57a7dd30b3a69712d25c8eb77d0469a0e6aecf18213a21e73d21e1d8886",
+    "reader.css": "fdba59f5e62350ceea0e86e1e8ba8f24c681e04fae250b33034db669bc95c710",
+    "site.json": "808fa227f263e83e9defc4fd2896cb1548b6b9d2e07d03a5472ee91377855273",
+    "sources.html": "295e5e4ddc7b4c09c18358292bfd841835314a72b9d9eae1ad76fb409dcd3ff8",
+    "unit-1.html": "394d603435dc21053577b3c7592a828b66ebe4eb25fe983e8c244b978d73da4e",
+    "unit-2.html": "4c071199571b9dfcd1fb9f73d283445f8621e5c54ea07a34d5f670bceb96e0ca",
+    "unit-3.html": "2ddb471d7d0d2dba51831598d335bd92ce69328b54f7f0e0fd7de346a678ede3",
+    "unit-4.html": "53c35e7c4ddfc4c41c99eac00bd7a43354644d86fdcef7c337811686972704c0",
+    "unit-5.html": "6ae519301cd5dcc1dd496cd0c25d249a2f6149fd3d5d4610c8383d08e2c2c887"
   }
 }

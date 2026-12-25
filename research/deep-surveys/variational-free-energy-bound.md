@@ -3,7 +3,7 @@
 - **review_status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 - **Domain:** Information Theory, Inference & Learning (MacKay)
 - **Primary Source:** `raw-material/sources/ch33_variational_free_energy.txt` (SHA-256: `1192bdf642d37aa95aea3af2ada81a2945aa842bf842b753bb7bc22fc2c5d4ca`, `inspection_scope: selected_sections_read`)
-- **Promoted Why-Ladder:** `analysis/why-ladder/variational-free-energy-bound.json`
+- **Related Mechanism Brief:** `analysis/why-ladder/variational-free-energy-bound.json`
 - **Fundamental Limit:** `waiting_or_movement`
 
 ## Why Can Optimization Replace Exponential Integration—and Why Do Factored Approximations Shrink Variance?

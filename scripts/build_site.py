@@ -165,6 +165,18 @@ def page_shell(title: str, meta: dict, body: str) -> str:
   <title>{esc(title)} — {esc(meta["short_title"])}</title>
   <link rel="stylesheet" href="kit/tokens.css">
   <link rel="stylesheet" href="reader.css">
+<style id="s2s-house-kit">
+@font-face{{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2')}}
+@font-face{{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2')}}
+@font-face{{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2')}}
+@font-face{{font-family:'Inter Tight';font-style:normal;font-weight:500 600;font-display:swap;src:url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2')}}
+@font-face{{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2')}}
+@font-face{{font-family:'JetBrains Mono';font-style:normal;font-weight:500 600;font-display:swap;src:url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2')}}
+:root,:root[data-theme="dark"],:root[data-theme="light"],:root[data-theme="auto"],:root[data-theme="research-light"]{{color-scheme:light;--page:#f4ede1;--paper:#fbf8f2;--cream:#ece4d5;--sand:#dccfba;--ink:#211a16;--muted:#54493f;--espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;--s2s-page:#f4ede1;--s2s-paper:#fbf8f2;--s2s-cream:#ece4d5;--s2s-line:#dccfba;--s2s-ink:#211a16;--s2s-muted:#54493f;--s2s-espresso:#3a2e26;--s2s-peach:#e3b98f;--s2s-rust:#9b4019;--font-display:'Fraunces',Georgia,serif;--font-body:'Inter Tight',system-ui,sans-serif;--font-sans:'Inter Tight',system-ui,sans-serif;--font-label:'JetBrains Mono',ui-monospace,monospace;--font-mono:'JetBrains Mono',ui-monospace,monospace;}}
+body{{background:#f4ede1;color:#211a16;font-family:'Inter Tight',system-ui,sans-serif}}
+h1,h2,h3{{font-family:'Fraunces',Georgia,serif}}
+code,pre,.mono,.eyebrow{{font-family:'JetBrains Mono',ui-monospace,monospace}}
+</style>
 </head>
 <body>
   <nav class="sd-nav">
@@ -201,28 +213,28 @@ def page_shell(title: str, meta: dict, body: str) -> str:
 
 
 def pipeline_svg(packet_count: int, exp_count: int) -> str:
-    return f"""<svg class="sd-svg" viewBox="0 0 1160 220" role="img" aria-label="First-Principles Pipeline">
+    return f"""<svg class="sd-svg" viewBox="0 0 1160 220" role="img" aria-label="First-Principles Reasoning Flow">
   <rect x="0" y="0" width="1160" height="220" fill="none"/>
   <g font-family="system-ui, sans-serif" font-size="14">
     <rect x="28" y="45" width="240" height="120" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
-    <text x="48" y="80" font-weight="700" fill="currentColor">1. Pinned Sources</text>
-    <text x="48" y="106" fill="currentColor" opacity="0.8">Official lectures &amp; chapters</text>
+    <text x="48" y="80" font-weight="700" fill="currentColor">1. Primary Text</text>
+    <text x="48" y="106" fill="currentColor" opacity="0.8">MacKay ITILA chapters</text>
     <text x="48" y="130" fill="currentColor" opacity="0.8">SHA-256 verified on disk</text>
     <line x1="268" y1="105" x2="318" y2="105" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"/>
-    <rect x="318" y="45" width="250" height="120" rx="12" fill="none" stroke="#b54524" stroke-width="2.5"/>
-    <text x="338" y="80" font-weight="700" fill="#b54524">2. 5-Rung Why-Ladder</text>
+    <rect x="318" y="45" width="250" height="120" rx="12" fill="none" stroke="#9b4019" stroke-width="2.5"/>
+    <text x="338" y="80" font-weight="700" fill="#9b4019">2. Causal Mechanism</text>
     <text x="338" y="106" fill="currentColor" opacity="0.85">Plain-language explanations</text>
-    <text x="338" y="130" fill="currentColor" opacity="0.85">Everyday words to 6 limits</text>
+    <text x="338" y="130" fill="currentColor" opacity="0.85">Everyday words to hard limits</text>
     <line x1="568" y1="105" x2="618" y2="105" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"/>
     <rect x="618" y="45" width="240" height="120" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
-    <text x="638" y="80" font-weight="700" fill="currentColor">3. Zero-GPU Lab</text>
-    <text x="638" y="106" fill="currentColor" opacity="0.8">{exp_count} deterministic experiments</text>
+    <text x="638" y="80" font-weight="700" fill="currentColor">3. Quantitative Check</text>
+    <text x="638" y="106" fill="currentColor" opacity="0.8">Exact entropy &amp; Bayes ratios</text>
     <text x="638" y="130" fill="currentColor" opacity="0.8">Measured local reruns</text>
     <line x1="858" y1="105" x2="908" y2="105" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"/>
     <rect x="908" y="45" width="224" height="120" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
-    <text x="928" y="80" font-weight="700" fill="currentColor">4. Meaning Review</text>
-    <text x="928" y="106" fill="currentColor" opacity="0.8">Human gate + transfer</text>
-    <text x="928" y="130" fill="currentColor" opacity="0.8">Atlas-ready graph</text>
+    <text x="928" y="80" font-weight="700" fill="currentColor">4. Transfer &amp; Disproof</text>
+    <text x="928" y="106" fill="currentColor" opacity="0.8">Boundary conditions</text>
+    <text x="928" y="130" fill="currentColor" opacity="0.8">Falsifiable predictions</text>
   </g>
 </svg>"""
 
@@ -277,16 +289,16 @@ def main() -> int:
       <h1>{esc(meta["hero_question"])}</h1>
       <p class="sd-lead">{esc(meta["hero_answer"])}</p>
       <div class="sd-stats">
-        <div class="sd-stat"><strong>{len(packets)}</strong><span>Core Mechanisms Unpacked</span></div>
-        <div class="sd-stat"><strong>{len(limits)}</strong><span>Fundamental Limits Covered</span></div>
-        <div class="sd-stat"><strong>{len(experiments)}</strong><span>Hands-On Python Experiments</span></div>
-        <div class="sd-stat"><strong>{esc(meta["source_count"])}</strong><span>Pinned Primary Source Files</span></div>
+        <div class="sd-stat"><strong>0.6175 bits</strong><span>Shannon entropy floor on skewed weather-buoy stream</span></div>
+        <div class="sd-stat"><strong>1.71x</strong><span>Hamming(7,4) throughput gain over 3-bit repetition</span></div>
+        <div class="sd-stat"><strong>7.0x</strong><span>Bayes factor favoring 1-parameter model at equal peak fit</span></div>
+        <div class="sd-stat"><strong>0.0396</strong><span>Mean-field variance collapse at 0.98 correlation</span></div>
       </div>
     </div>
   </header>
   <main class="sd-wrap">
     <section class="sd-section">
-      <h2>First-Principles Pipeline</h2>
+      <h2>First-Principles Reasoning Flow</h2>
       {pipeline_svg(len(packets), len(experiments))}
     </section>
     <section class="sd-section">
@@ -324,7 +336,7 @@ def main() -> int:
       </div>
     </section>
     <section class="sd-section">
-      <h2>5-Rung Why-Ladder</h2>
+      <h2>Causal Mechanism (Five Steps)</h2>
       <div class="sd-box">
         <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>{esc(wl["what_changed"])}</p></div>
         <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>{esc(wl["why_it_helps"])}</p></div>

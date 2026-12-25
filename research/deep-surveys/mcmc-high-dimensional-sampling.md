@@ -3,7 +3,7 @@
 - **review_status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 - **Domain:** Information Theory, Inference & Learning (MacKay)
 - **Primary Source:** `raw-material/sources/ch29_monte_carlo_mcmc.txt` (SHA-256: `89bbad53fcf758c68a88c564b813f6216e924cde6905b3c3cbd7495e4d108e93`, `inspection_scope: selected_sections_read`)
-- **Promoted Why-Ladder:** `analysis/why-ladder/mcmc-high-dimensional-sampling.json`
+- **Related Mechanism Brief:** `analysis/why-ladder/mcmc-high-dimensional-sampling.json`
 - **Fundamental Limit:** `boundary_constraint`
 
 ## Why Do Uniform Grids Collapse in Many Dimensions—and How Can a Random Walk Map a Distribution Without Its Total Sum?
