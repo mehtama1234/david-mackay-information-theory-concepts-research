@@ -50,7 +50,7 @@ Metropolis-Hastings sampling (`lab04`) replaces exhaustive grids with a guided r
 
 ## 5. Mismatched Probability Codes Pay Exact Extra Bits—and Infinity on Zero Odds `information`
 
-Designing a code around assumed probabilities $Q(x)$ when reality follows $P(x)$ yields expected message length $H(P, Q) = \sum_x P(x)\log_2\frac{1}{Q(x)}$ (Chapter 4, Gibbs' inequality). Subtracting true entropy $H(P)$ leaves the exact mismatch penalty $D_{\mathrm{KL}}(P \| Q) \ge 0$.
+Designing a code around assumed probabilities $Q(x)$ when reality follows $P(x)$ yields expected message length $H(P, Q) = \sum_x P(x)\log_2\frac{1}{Q(x)}$ (Chapter 4, Gibbs' inequality). Subtracting true entropy $H(P)$ leaves the exact mismatch penalty $D(P \| Q) \ge 0$.
 
 In `lab05`, a true source with entropy `1.485475` bits pays `0.0` extra bits when $Q = P$ (`q_rare = 0.2`). Shrinking $Q(\text{rare})$ to `0.1`, `0.01`, and `0.001` raises the coding penalty monotonically to `0.06406`, `0.618443`, and `1.272383` bits per symbol, while `D_KL(P||Q) = 0.322882` differs from `D_KL(Q||P) = 0.279586` by an asymmetry gap of `0.043296`. Setting $Q(\text{rare}) = 0.0$ on an event with $P(\text{rare}) = 0.2$ triggers a support failure with infinite coding penalty (`inf`).
 
@@ -58,9 +58,9 @@ In `lab05`, a true source with entropy `1.485475` bits pays `0.0` extra bits whe
 
 ## 6. Variational Free Energy Bounds Log Z—and Collapses Variance Under High Correlation `waiting_or_movement`
 
-Exact Bayesian inference requires computing $\ln Z = \ln \int P^*(z)\,dz$ over exponentially many latent states (Chapter 33, *Variational Methods*). Minimizing variational free energy $\tilde{F}(Q)$—equivalently maximizing the Evidence Lower Bound $\mathrm{ELBO}(Q) = \ln Z - D_{\mathrm{KL}}(Q \| P) \le \ln Z$—turns intractable integration into optimization.
+Exact Bayesian inference requires computing $\ln Z = \ln \int P^*(z)\,dz$ over exponentially many latent states (Chapter 33, *Variational Methods*). Minimizing variational free energy $\tilde{F}(Q)$—equivalently maximizing the Evidence Lower Bound $\mathrm{ELBO}(Q) = \ln Z - D(Q \| P) \le \ln Z$—turns intractable integration into optimization.
 
-In `lab06`, a factored mean-field Gaussian $Q(z_1)Q(z_2)$ matches $\ln Z = 1.837877$ with `0.0` gap when correlation $\rho = 0.0$. As true posterior correlation climbs through `0.3`, `0.6`, `0.9`, and `0.98`, $\mathrm{ELBO}(Q)$ stays strictly below $\ln Z$, yet the KL gap widens to `1.614463` and mean-field marginal variance collapses from `1.0` down to `0.0396` (while true marginal variance remains `1.0`).
+In `lab06`, a factored mean-field Gaussian $Q(z_1)Q(z_2)$ matches $\ln Z = 1.837877$ with `0.0` gap when correlation $\rho = 0.0$. As true posterior correlation climbs through `0.3`, `0.6`, `0.9`, and `0.98`, $\mathrm{ELBO}(Q)$ stays strictly below $\ln Z$, yet the relative-entropy gap widens to `1.614463` and mean-field marginal variance collapses from `1.0` down to `0.0396` (while true marginal variance remains `1.0`).
 
 **Disproof Test:** Sweep correlation $\rho \to 1$ under a factored family $Q(z_1)Q(z_2)$: instead of tracking the true `1.0` marginal spread, mean-field variance shrinks as $(1 - \rho^2)$ toward zero.
 
@@ -72,5 +72,5 @@ In `lab06`, a factored mean-field Gaussian $Q(z_1)Q(z_2)$ matches $\ln Z = 1.837
 | 02 | **Parity Block Coding** (`lab02`) | `information` | Capacity `0.7136` at `f=0.05`; Hamming(7,4) rate `0.5714` vs. 3-rep `0.3333` (`1.71x`) |
 | 03 | **Bayesian Occam's Razor** (`lab03`) | `sample_support` | Equal peak fit `7.947`; $\mathcal{H}_1$ evidence `942.53` vs. $\mathcal{H}_2$ `134.65` (`7.0x` Bayes factor) |
 | 04 | **MCMC Sampling Without Z** (`lab04`) | `boundary_constraint` | `12,000` samples, `0.4792` accept; est cov `0.7559` vs. true `0.8`, var `0.9521` |
-| 05 | **KL Mismatch Coding Penalty** (`lab05`) | `information` | Entropy `1.485475` bits; asymmetry `0.043296`; `q_rare=0.0` triggers `inf` support failure |
-| 06 | **Variational Free Energy Bound** (`lab06`) | `waiting_or_movement` | Gap `0.0` at $\rho=0$; at $\rho=0.98$, KL gap `1.614463` and mean-field var drops to `0.0396` |
+| 05 | **Mismatch Coding Penalty** (`lab05`) | `information` | Entropy `1.485475` bits; asymmetry `0.043296`; `q_rare=0.0` triggers `inf` support failure |
+| 06 | **Variational Free Energy Bound** (`lab06`) | `waiting_or_movement` | Gap `0.0` at $\rho=0$; at $\rho=0.98$, mismatch gap `1.614463` and mean-field var drops to `0.0396` |

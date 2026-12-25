@@ -114,7 +114,7 @@ Why guessing the wrong event odds always costs extra bits, and blows up when a r
 
 ### Exact Mechanism (`lab05`)
 - True source entropy is **1.485475** bits; an exact match ($Q = P$, `q_rare = 0.2`) pays **0.0** extra bits.
-- Shrinking `q_rare` to `0.1`, `0.01`, and `0.001` raises the KL penalty to **0.06406**, **0.618443**, and **1.272383** bits/symbol (`D_KL(P||Q) = 0.322882` vs. `D_KL(Q||P) = 0.279586`, asymmetry **0.043296**).
+- Shrinking `q_rare` to `0.1`, `0.01`, and `0.001` raises the mismatch penalty to **0.06406**, **0.618443**, and **1.272383** bits/symbol (`D_KL(P||Q) = 0.322882` vs. `D_KL(Q||P) = 0.279586`, asymmetry **0.043296**).
 - Setting `q_rare = 0.0` when `P(rare) = 0.2` triggers a support failure with **infinite (`inf`)** coding penalty.
 
 ### Disproof Test
@@ -131,9 +131,9 @@ Mechanism 06 · Variational Inference · Slide 08
 Why optimization can replace exponential integration—and why factored approximations shrink variance.
 
 ### Exact Mechanism (`lab06`)
-- Minimizing variational free energy maximizes $\mathrm{ELBO}(Q) = \ln Z - D_{\mathrm{KL}}(Q \| P) \le \ln Z$, turning intractable integration into optimization.
-- At zero correlation ($\rho = 0.0$), mean-field $Q(z_1)Q(z_2)$ hits **0.0** KL gap (`ELBO = log Z = 1.837877`).
-- At $\rho = 0.98$, $\mathrm{ELBO}$ (`-1.391049`) stays strictly below $\ln Z$ (`0.223414`), but the KL gap grows to **1.614463** and mean-field variance collapses from `1.0` to **0.0396**.
+- Minimizing variational free energy maximizes $\mathrm{ELBO}(Q) = \ln Z - D(Q \| P) \le \ln Z$, turning intractable integration into optimization.
+- At zero correlation ($\rho = 0.0$), mean-field $Q(z_1)Q(z_2)$ hits **0.0** mismatch gap (`ELBO = log Z = 1.837877`).
+- At $\rho = 0.98$, $\mathrm{ELBO}$ (`-1.391049`) stays strictly below $\ln Z$ (`0.223414`), but the mismatch gap grows to **1.614463** and mean-field variance collapses from `1.0` to **0.0396**.
 
 ### Disproof Test
 Increase correlation $\rho \to 1$ under a factored family $Q(z_1)Q(z_2)$: marginal variance shrinks as $(1 - \rho^2)$ toward zero instead of matching the true `1.0` spread.
