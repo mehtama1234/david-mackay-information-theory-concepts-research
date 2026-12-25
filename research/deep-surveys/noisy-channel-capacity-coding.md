@@ -1,7 +1,7 @@
 # Shared Parity Block Codes Outrun Bit Repetition Below Channel Capacity
 
 - **review_status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
-- **Domain:** `david-mackay-information-theory-concepts-research`
+- **Domain:** Information Theory, Inference & Learning (MacKay)
 - **Primary Sources:**
   - `raw-material/sources/ch09_10_noisy_channel.txt` (SHA-256: `2f8dd3e728aa71682b54c6a3a5623eb6e8169d3d59e01c910eec1f328333daf1`, `inspection_scope: selected_sections_read`)
   - `raw-material/sources/ch01_intro_coding.txt` (SHA-256 verified local file)
@@ -18,5 +18,5 @@ Block codes instead group $K$ data bits with shared parity checks into $N$-bit c
 - **Boundary:** Holds for discrete memoryless channels with unbounded block length $N$ and decoding latency. Real channels with bursty fading or strict delay budgets incur finite-blocklength penalties.
 - **Disproof / Collapse Condition:** Attempting to transmit at any rate $R > C$ makes valid codewords crowd too closely in Hamming space, preventing any block length or parity scheme from driving decoding error to zero.
 
-## 3. Verification Plan (Zero-GPU Lab)
+## 3. Hands-On Verification Experiment
 In `labs/lab02_noisy_channel_capacity_coding.py`, we simulate a Binary Symmetric Channel ($f = 0.05$) comparing 3-times repetition (rate $1/3$) against the Hamming(7,4) block code (rate $4/7$), measuring block error rates across all single-bit flip patterns and verifying $R_{\text{Hamming}} > R_{\text{rep}}$ while remaining below $C = 1 - H_2(0.05)$.

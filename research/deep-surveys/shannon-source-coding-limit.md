@@ -1,7 +1,7 @@
 # Prefix-Free Variable-Length Codes Hit the Entropy Floor at 0.6175 Bits
 
 - **review_status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
-- **Domain:** `david-mackay-information-theory-concepts-research`
+- **Domain:** Information Theory, Inference & Learning (MacKay)
 - **Primary Source:** `raw-material/sources/ch04_source_coding_entropy.txt` (SHA-256: `d1ca801337d589b518b48ab0ffec5c24b3a2328c235098ad99f969c73dd7eeac`, `inspection_scope: selected_sections_read`)
 - **Promoted Why-Ladder:** `analysis/why-ladder/shannon-source-coding-limit.json`
 - **Fundamental Limit:** `information`
@@ -16,5 +16,5 @@ Source coding compresses a stream of outcomes by assigning shorter binary codewo
 - **Boundary:** Applies to discrete memoryless lossless compression. Lossy rate-distortion coding can transmit below $H(X)$ by accepting controlled distortion.
 - **Disproof / Collapse Condition:** If all symbols in a stream are independent and uniformly distributed ($P(x) = 1/|\mathcal{A}_X|$), every symbol carries the same surprise and variable-length coding cannot beat fixed-width $\lceil \log_2 |\mathcal{A}_X| \rceil$ bits.
 
-## 3. Verification Plan (Zero-GPU Lab)
+## 3. Hands-On Verification Experiment
 In `labs/lab01_shannon_source_coding_limit.py`, we simulate a skewed 4-symbol weather-buoy source ($P = [0.90, 0.05, 0.03, 0.02]$), compute exact Shannon entropy $H(X)$, compare fixed 2-bit coding against a prefix-free Huffman code, and verify that average codeword length satisfies $H(X) \le L_{\text{avg}} < H(X) + 1$ and strictly beats fixed-width coding while remaining prefix-free.

@@ -1,7 +1,7 @@
 # Mismatched Probability Codes Pay an Exact Non-Negative Bit Penalty
 
 - **review_status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
-- **Domain:** `david-mackay-information-theory-concepts-research`
+- **Domain:** Information Theory, Inference & Learning (MacKay)
 - **Primary Source:** `raw-material/sources/ch04_source_coding_entropy.txt` (SHA-256: `d1ca801337d589b518b48ab0ffec5c24b3a2328c235098ad99f969c73dd7eeac`, `inspection_scope: selected_sections_read`)
 - **Promoted Why-Ladder:** `analysis/why-ladder/kullback-leibler-coding-penalty.json`
 - **Fundamental Limit:** `information`
@@ -18,5 +18,5 @@ By Gibbs' inequality (a consequence of Jensen's inequality on the strictly conve
 - **Boundary:** $D_{\mathrm{KL}}(P \| Q)$ is asymmetric ($D_{\mathrm{KL}}(P \| Q) \neq D_{\mathrm{KL}}(Q \| P)$ in general) and requires absolute continuity: $Q(x) > 0$ whenever $P(x) > 0$.
 - **Disproof / Collapse Condition:** If an assumed model $Q$ assigns $Q(x) = 0$ to any event with $P(x) > 0$, the coding penalty jumps to $+\infty$ rather than remaining bounded.
 
-## 3. Verification Plan (Zero-GPU Lab)
+## 3. Hands-On Verification Experiment
 In `labs/lab05_kullback_leibler_coding_penalty.py`, we compute exact $H(P)$, $H(P, Q)$, and $D_{\mathrm{KL}}(P \| Q)$ in bits, verify Gibbs' inequality and asymmetry, and sweep $Q(\text{rare})$ down to $0.0$ while $P(\text{rare}) = 0.2$ to observe the monotonic penalty growth and exact $+\infty$ support-mismatch failure boundary.

@@ -64,7 +64,7 @@ In `lab06`, a factored mean-field Gaussian $Q(z_1)Q(z_2)$ matches $\ln Z = 1.837
 
 **Disproof Test:** Sweep correlation $\rho \to 1$ under a factored family $Q(z_1)Q(z_2)$: instead of tracking the true `1.0` marginal spread, mean-field variance shrinks as $(1 - \rho^2)$ toward zero.
 
-## Reproducible Verification Ledger Across All 6 Labs
+## How Every Information-Theory Experiment Tests Compression and Belief
 
 | # | Pillar (Plain Name & Formal Term) | Fundamental Limit | Key Verified Lab Result |
 | --- | --- | --- | --- |

@@ -1,7 +1,7 @@
 # Variational Free Energy Turns Intractable Sums Into a Tight Lower Bound
 
 - **review_status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
-- **Domain:** `david-mackay-information-theory-concepts-research`
+- **Domain:** Information Theory, Inference & Learning (MacKay)
 - **Primary Source:** `raw-material/sources/ch33_variational_free_energy.txt` (SHA-256: `1192bdf642d37aa95aea3af2ada81a2945aa842bf842b753bb7bc22fc2c5d4ca`, `inspection_scope: selected_sections_read`)
 - **Promoted Why-Ladder:** `analysis/why-ladder/variational-free-energy-bound.json`
 - **Fundamental Limit:** `waiting_or_movement`
@@ -16,5 +16,5 @@ Because $\tilde{F}(Q) = D_{\mathrm{KL}}(Q \| P) - \ln Z$ and $D_{\mathrm{KL}}(Q 
 - **Boundary:** The bound's tightness is limited by the expressiveness of $Q$; in a factored mean-field family $Q(z) = \prod_i Q_i(z_i)$, correlations between variables cannot be represented.
 - **Disproof / Collapse Condition:** As true posterior correlation $\rho \to 1$, the optimal mean-field approximation leaves an irreducible KL gap and systematically underestimates marginal variance ($\sigma_{q,i}^2 = (1 - \rho^2)\sigma_{p,i}^2 \to 0$).
 
-## 3. Verification Plan (Zero-GPU Lab)
+## 3. Hands-On Verification Experiment
 In `labs/lab06_variational_free_energy_bound.py`, we run closed-form coordinate ascent for a 2D mean-field Gaussian $Q(z_1)Q(z_2)$ approximating a correlated Gaussian posterior $P(z_1, z_2)$ and sweep $\rho \in \{0.0, 0.3, 0.6, 0.9, 0.98\}$, verifying $\mathrm{ELBO}(Q) \le \ln Z$ everywhere and measuring the exact KL gap and variance-collapse crossover as $\rho$ increases.
