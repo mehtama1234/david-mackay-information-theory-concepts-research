@@ -1,5 +1,6 @@
-# Deep Survey: Noisy Channel Capacity & Block Coding (`noisy-channel-capacity-coding`)
+# Shared Parity Block Codes Outrun Bit Repetition Below Channel Capacity
 
+- **review_status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 - **Domain:** `david-mackay-information-theory-concepts-research`
 - **Primary Sources:**
   - `raw-material/sources/ch09_10_noisy_channel.txt` (SHA-256: `2f8dd3e728aa71682b54c6a3a5623eb6e8169d3d59e01c910eec1f328333daf1`, `inspection_scope: selected_sections_read`)
@@ -7,7 +8,8 @@
 - **Promoted Why-Ladder:** `analysis/why-ladder/noisy-channel-capacity-coding.json`
 - **Fundamental Limit:** `information`
 
-## 1. Core Mechanism & First-Principles Structure
+## Why Do Shared Parity Blocks Fix Noise Without Driving Data Speed to Zero?
+
 MacKay Chapters 1, 9, and 10 contrast naive bit repetition against block error-correcting codes and Shannon's Noisy-Channel Coding Theorem. Repeating each bit $R$ times reduces error probability only by driving the transmission rate $1/R$ toward zero.
 
 Block codes instead group $K$ data bits with shared parity checks into $N$-bit codewords. In $N$-dimensional binary space, valid codewords are separated by a minimum Hamming distance so that noisy received vectors snap back to the unique nearest valid codeword. For a Binary Symmetric Channel with flip probability $f$, the channel capacity is $C = 1 - H_2(f)$ bits per channel use, and reliable communication is achievable at any rate $R < C$.

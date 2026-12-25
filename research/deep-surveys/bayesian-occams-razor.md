@@ -1,11 +1,13 @@
-# Deep Survey: Bayesian Occam's Razor (`bayesian-occams-razor`)
+# Marginal Evidence Penalizes Unused Complexity Without Extra Penalty Terms
 
+- **review_status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 - **Domain:** `david-mackay-information-theory-concepts-research`
 - **Primary Source:** `raw-material/sources/ch20_28_bayesian_occams_razor.txt` (SHA-256: `858ed697561bb892ee64c37149a67188618800042bffdbd1fec299131aa2b171`, `inspection_scope: selected_sections_read`)
 - **Promoted Why-Ladder:** `analysis/why-ladder/bayesian-occams-razor.json`
 - **Fundamental Limit:** `sample_support`
 
-## 1. Core Mechanism & First-Principles Structure
+## Why Does a Simpler Explanation Win Even When a Flexible Model Matches the Data Just as Well?
+
 In Chapter 28 (*Model Comparison and Occam's Razor*), MacKay shows why Bayesian model comparison naturally penalizes over-flexible models without ad-hoc regularization penalties. Rather than comparing models at their single best-fit parameter setting $\hat{w}$, Bayesian comparison evaluates the marginal likelihood (evidence):
 $$P(D \mid \mathcal{H}_i) = \int P(D \mid w, \mathcal{H}_i) P(w \mid \mathcal{H}_i) \, dw$$
 

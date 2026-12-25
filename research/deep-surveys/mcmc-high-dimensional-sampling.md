@@ -1,11 +1,13 @@
-# Deep Survey: MCMC High-Dimensional Sampling (`mcmc-high-dimensional-sampling`)
+# Guided Random Walks Sample High-Dimensional Posteriors Without Knowing Z
 
+- **review_status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 - **Domain:** `david-mackay-information-theory-concepts-research`
 - **Primary Source:** `raw-material/sources/ch29_monte_carlo_mcmc.txt` (SHA-256: `89bbad53fcf758c68a88c564b813f6216e924cde6905b3c3cbd7495e4d108e93`, `inspection_scope: selected_sections_read`)
 - **Promoted Why-Ladder:** `analysis/why-ladder/mcmc-high-dimensional-sampling.json`
 - **Fundamental Limit:** `boundary_constraint`
 
-## 1. Core Mechanism & First-Principles Structure
+## Why Do Uniform Grids Collapse in Many Dimensions—and How Can a Random Walk Map a Distribution Without Its Total Sum?
+
 In Chapter 29 (*Monte Carlo Methods*), MacKay explains why uniform grid evaluation fails in high-dimensional spaces: a grid with $K$ points per axis requires $K^D$ evaluations in $D$ dimensions, which explodes exponentially while almost all grid points land in negligible-density regions.
 
 Markov chain Monte Carlo (Metropolis-Hastings) replaces exhaustive grids with a guided random walk that proposes local steps $x' \sim Q(x'; x)$ and accepts them with probability $\min\left(1, \frac{P^*(x') Q(x; x')}{P^*(x) Q(x'; x)}\right)$. Using the density ratio $P^*(x') / P^*(x)$ cancels the intractable normalizing constant $Z$, while detailed balance guarantees that long-run visit frequencies converge to the true target distribution $P(x) = P^*(x)/Z$.

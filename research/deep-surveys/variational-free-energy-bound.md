@@ -1,11 +1,13 @@
-# Deep Survey: Variational Free Energy Bound (`variational-free-energy-bound`)
+# Variational Free Energy Turns Intractable Sums Into a Tight Lower Bound
 
+- **review_status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 - **Domain:** `david-mackay-information-theory-concepts-research`
 - **Primary Source:** `raw-material/sources/ch33_variational_free_energy.txt` (SHA-256: `1192bdf642d37aa95aea3af2ada81a2945aa842bf842b753bb7bc22fc2c5d4ca`, `inspection_scope: selected_sections_read`)
 - **Promoted Why-Ladder:** `analysis/why-ladder/variational-free-energy-bound.json`
 - **Fundamental Limit:** `waiting_or_movement`
 
-## 1. Core Mechanism & First-Principles Structure
+## Why Can Optimization Replace Exponential Integration—and Why Do Factored Approximations Shrink Variance?
+
 In Chapter 33 (*Variational Methods*) of David MacKay's *Information Theory, Inference, and Learning Algorithms*, exact Bayesian inference requires computing the normalizing evidence $Z = \int P^*(z)\,dz$, which involves summing or integrating over exponentially many latent configurations. Variational inference introduces a tractable approximating family $Q(z)$ and minimizes the variational free energy $\tilde{F}(Q) = \mathbb{E}_Q[\ln Q(z) - \ln P^*(z)]$.
 
 Because $\tilde{F}(Q) = D_{\mathrm{KL}}(Q \| P) - \ln Z$ and $D_{\mathrm{KL}}(Q \| P) \ge 0$, minimizing $\tilde{F}(Q)$ (equivalently maximizing the Evidence Lower Bound $\mathrm{ELBO}(Q) = -\tilde{F}(Q) \le \ln Z$) simultaneously drives $Q$ toward the true posterior $P$ and tightens a guaranteed lower bound on $\ln Z$. This converts intractable high-dimensional integration into deterministic optimization.
