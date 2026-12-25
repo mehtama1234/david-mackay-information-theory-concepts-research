@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MacKay Information Theory — 8-Slide First-Principles Deck</title>
+<style>
+
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+  }
+
+  :root {
+    --bg: #f4ede1;
+    --surface: #fbf8f2;
+    --surface-alt: #ece4d5;
+    --line: #dccfba;
+    --ink: #211a16;
+    --muted: #54493f;
+    --line-strong: #8f7d69;
+    --espresso: #3a2e26;
+    --umber: #3a2e26;
+    --sand: #e3b98f;
+    --accent: #9b4019;
+    --rust: #9b4019;
+    --copper: #9b4019;
+    --teal: #8f7d69;
+    --accent-soft: rgba(155, 64, 25, 0.10);
+    --teal-soft: rgba(143, 125, 105, 0.10);
+    --umber-soft: rgba(58, 46, 38, 0.08);
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter Tight', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  h1 em, h2 em, h3 em { font-style: italic; color: #9b4019; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); height: 100%; }
+  .deck-chrome {
+    position: fixed; top: 0; left: 0; right: 0; height: 52px;
+    background: var(--surface-alt); border-bottom: 1.5px solid var(--line-strong);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px; z-index: 40; gap: 12px;
+  }
+  .chrome-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .chrome-brand { font: 700 0.95rem/1.1 var(--font-display); color: var(--espresso); white-space: nowrap; }
+  .chrome-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chrome-links a {
+    font: 600 12px/1 var(--font-body); color: var(--muted); text-decoration: none;
+    padding: 5px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface);
+  }
+  .chrome-links a:hover { color: var(--accent); border-color: var(--accent); }
+  .chrome-controls { display: flex; align-items: center; gap: 8px; }
+  .btn {
+    border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--espresso);
+    font: 600 12px/1 var(--font-body); padding: 7px 11px; border-radius: 7px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.active { background: var(--espresso); color: var(--bg); border-color: var(--espresso); }
+  .slide-counter { font: 600 12px/1 var(--font-mono); color: var(--espresso); padding: 0 6px; min-width: 60px; text-align: center; }
+  .progress-track { position: fixed; top: 52px; left: 0; right: 0; height: 3px; background: var(--line); z-index: 40; }
+  .progress-fill { height: 100%; background: var(--accent); width: 12.50%; transition: width 180ms ease; }
+  .stage { padding: 68px 24px 24px; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .slide {
+    display: none; width: 100%; max-width: 1200px; min-height: 620px;
+    background: var(--surface); border: 1.5px solid var(--line-strong);
+    border-top: 5px solid var(--accent); border-radius: 12px;
+    padding: 26px 32px 22px; box-shadow: 0 10px 30px rgba(44, 34, 30, 0.06);
+    flex-direction: column; justify-content: space-between; gap: 16px;
+  }
+  .slide.active { display: flex; }
+  .slide-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+  .eyebrow { font: 700 11px/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--copper); margin: 0 0 5px; }
+  .slide h1, .slide h2 { margin: 0; font-family: var(--font-display); color: var(--espresso); line-height: 1.18; }
+  .slide h1 { font-size: clamp(1.65rem, 2.6vw, 2.2rem); }
+  .slide h2 { font-size: clamp(1.35rem, 2.1vw, 1.75rem); }
+  .dek { margin: 6px 0 0; color: var(--muted); font-size: 0.94rem; line-height: 1.45; max-width: 78ch; }
+  .limit-pill {
+    font: 700 11px/1 var(--font-mono); text-transform: uppercase; padding: 6px 10px;
+    border-radius: 999px; border: 1.5px solid var(--teal); background: var(--teal-soft);
+    color: var(--teal); white-space: nowrap;
+  }
+  .limit-pill--copper { border-color: var(--copper); background: var(--accent-soft); color: var(--copper); }
+  .grid-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; align-items: start; flex: 1; }
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 14px 16px; }
+  .card--accent { border-left: 4px solid var(--accent); }
+  .card--teal { border-left: 4px solid var(--teal); }
+  .card h3 { margin: 0 0 6px; font: 700 0.95rem/1.25 var(--font-display); color: var(--espresso); }
+  .card p, .card li { margin: 0; font-size: 0.88rem; line-height: 1.48; color: var(--ink); }
+  .card ul { margin: 6px 0 0; padding-left: 18px; }
+  .card li + li { margin-top: 4px; }
+  code { font-family: var(--font-mono); font-size: 0.86em; background: var(--surface-alt); padding: 0.1em 0.32em; border-radius: 4px; color: var(--espresso); }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+  .kpi { background: var(--surface-alt); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; }
+  .kpi span { display: block; font: 600 10px/1.2 var(--font-mono); text-transform: uppercase; color: var(--muted); }
+  .kpi strong { display: block; margin-top: 4px; font: 700 1.08rem/1.15 var(--font-mono); color: var(--espresso); }
+  .kpi strong.teal { color: var(--teal); }
+  .kpi strong.copper { color: var(--copper); }
+  .visual-box { background: var(--surface-alt); border: 1.5px solid var(--line-strong); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .visual-box svg { width: 100%; height: auto; display: block; background: #fbf8f2; border: 1px solid var(--line); border-radius: 6px; }
+  .callout-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .callout-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.82rem; line-height: 1.4; color: var(--ink); }
+  .cnum { flex: 0 0 20px; height: 20px; border-radius: 999px; background: var(--espresso); color: var(--bg); font: 700 11px/20px var(--font-mono); text-align: center; }
+  .cnum--teal { background: var(--teal); }
+  .cnum--copper { background: var(--accent); }
+  .xr-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .xr-card { background: var(--bg); border: 1px solid var(--line-strong); border-top: 3.5px solid var(--teal); border-radius: 8px; padding: 14px 16px; }
+  .xr-card.copper { border-top-color: var(--accent); }
+  .xr-card.umber { border-top-color: var(--umber); }
+  .xr-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .xr-count { font: 700 12px/1 var(--font-mono); color: var(--copper); }
+  .xr-bar { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+  .xr-bar > span { display: block; height: 100%; background: var(--accent); }
+  .slide-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 10px; font: 500 11.5px/1.2 var(--font-mono); color: var(--muted); }
+  .overview-overlay { display: none; position: fixed; inset: 55px 0 0 0; background: rgba(244, 237, 225, 0.97); z-index: 35; padding: 24px; overflow-y: auto; }
+  .overview-overlay.open { display: block; }
+  .overview-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .ov-card { background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 9px; padding: 12px 14px; cursor: pointer; text-align: left; }
+  .ov-card:hover, .ov-card.current { border-color: var(--accent); box-shadow: 0 4px 12px rgba(155, 64, 25, 0.14); }
+  .ov-card small { font: 700 10.5px/1 var(--font-mono); color: var(--copper); text-transform: uppercase; }
+  .ov-card h4 { margin: 5px 0 4px; font: 700 0.95rem/1.25 var(--font-display); color: var(--espresso); }
+  .ov-card p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+  .notes-drawer { display: none; position: fixed; left: 20px; right: 20px; bottom: 14px; max-width: 1200px; margin: 0 auto; background: var(--espresso); color: var(--bg); border-radius: 10px; padding: 14px 18px; z-index: 45; box-shadow: 0 10px 30px rgba(0,0,0,0.28); }
+  .notes-drawer.open { display: block; }
+  .notes-drawer header { display: flex; justify-content: space-between; align-items: center; font: 700 11px/1 var(--font-mono); text-transform: uppercase; color: #f4ede1; margin-bottom: 6px; }
+  .notes-drawer p { margin: 0; font-size: 0.9rem; line-height: 1.5; }
+  @media (max-width: 900px) {
+    .grid-2, .xr-grid { grid-template-columns: 1fr; }
+    .slide { padding: 18px; min-height: auto; }
+  }
+  @media print {
+    @page { size: landscape; margin: 0.4in; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html, body { background: #fbf8f2; height: auto; }
+    .deck-chrome, .progress-track, .overview-overlay, .notes-drawer { display: none !important; }
+    .stage { padding: 0; display: block; min-height: 0; }
+    .slide {
+      display: flex !important; box-shadow: none; border: 1.5px solid #8f7d69;
+      min-height: 6.7in; max-width: none; margin: 0;
+      break-inside: avoid; page-break-inside: avoid; page-break-after: always; break-after: page;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="deck-chrome">
+  <div class="chrome-left">
+    <span class="chrome-brand">MacKay Deck &middot; First Principles</span>
+    <nav class="chrome-links" aria-label="Course pages">
+      <a href="index.html">Portal</a>
+      <a href="learn.html">Study Cards</a>
+      <a href="whitepaper.html">Whitepaper</a>
+    </nav>
+  </div>
+  <div class="chrome-controls">
+    <button type="button" class="btn" id="btn-prev" title="Previous (ArrowLeft)">&larr; Prev</button>
+    <span class="slide-counter" id="slide-counter">1 / 8</span>
+    <button type="button" class="btn" id="btn-next" title="Next (ArrowRight / Space)">Next &rarr;</button>
+    <button type="button" class="btn" id="btn-grid" title="Grid (G)">Grid (G)</button>
+    <button type="button" class="btn" id="btn-notes" title="Notes (N)">Notes (N)</button>
+    <button type="button" class="btn" onclick="window.print()" title="Export 1 frame per page">Print / Save PDF</button>
+  </div>
+</header>
+<div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+<main class="stage" id="deck-stage">
+
+  <section class="slide active" data-title="One Set of Information and Probability Limits Governs Compression, Noise, Model Choice, and Inference" data-notes="Open with the unifying thesis: compression, noisy-channel coding, Bayesian Occam's razor, MCMC, KL mismatch, and variational free energy all obey four fundamental constraints.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Core Thesis · Lab 01–06</p>
+        <h1>One Set of Information and Probability Limits Governs Compression, Noise, Model Choice, and Inference</h1>
+        <p class="dek">Six verified labs from David MacKay's Information Theory, Inference, and Learning Algorithms show how entropy, channel capacity, marginal evidence, random walks, coding penalties, and variational bounds all trace back to four hard limits.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">4 Core Limits</span>
+    </div>
+    
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Why Compression, Noise, Model Choice, and Inference Share One Math</h3>
+          <ul>
+            <li><strong>Entropy Floor (<code>lab01</code>):</strong> Prefix-free Huffman coding cuts average length by <strong>42.5%</strong> (<code>2.0</code> &rarr; <code>1.15</code> bits) toward the <code>0.6175</code>-bit Shannon entropy floor.</li>
+            <li><strong>Noisy Channel Capacity (<code>lab02</code>):</strong> Hamming(7,4) reaches <strong>0.5714</strong> bits/use (<strong>1.71x</strong> faster than 3-bit repetition) below capacity <code>0.7136</code>.</li>
+            <li><strong>Automatic Simplicity (<code>lab03</code>):</strong> Marginal evidence prefers the simpler 1-parameter model by <strong>7.0x</strong> even at identical peak fit (<code>7.947</code>).</li>
+            <li><strong>Tractable Inference (<code>lab04</code>–<code>lab06</code>):</strong> Guided walks and lower-bound optimization bypass exponential sums while exposing support and variance-collapse limits.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Bitrate Saved</span><strong class="copper">42.5%</strong></div>
+          <div class="kpi"><span>Hamming Speedup</span><strong class="teal">1.71x</strong></div>
+          <div class="kpi"><span>Bayes Factor</span><strong class="copper">7.0x</strong></div>
+          <div class="kpi"><span>MCMC Samples</span><strong class="teal">12,000</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 680 250" role="img" aria-label="2.5D isometric architecture of the four limits governing MacKay information theory and inference"><rect x="0" y="0" width="680" height="250" fill="#fbf8f2" rx="6"/><polygon points="170.0,152.4 390.0,266.8 390.0,274.8 170.0,160.4" fill="#ebe3d6" stroke="#8f7d69" stroke-width="1.2" stroke-linejoin="round"/><polygon points="510.0,204.4 390.0,266.8 390.0,274.8 510.0,212.4" fill="#ddd3c4" stroke="#8f7d69" stroke-width="1.2" stroke-linejoin="round"/><polygon points="290.0,90.0 510.0,204.4 390.0,266.8 170.0,152.4" fill="#fbf8f2" stroke="#8f7d69" stroke-width="1.2" stroke-linejoin="round"/><polygon points="250.0,59.4 284.0,77.1 284.0,145.1 250.0,127.4" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="318.0,59.4 284.0,77.1 284.0,145.1 318.0,127.4" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="284.0,41.8 318.0,59.4 284.0,77.1 250.0,59.4" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="284.0" y="45.4" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="600" fill="#211a16">1. information</text><polygon points="306.0,102.6 340.0,120.2 340.0,174.2 306.0,156.6" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="374.0,102.6 340.0,120.2 340.0,174.2 374.0,156.6" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="340.0,84.9 374.0,102.6 340.0,120.2 306.0,102.6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="340.0" y="88.6" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="600" fill="#211a16">2. sample_support</text><polygon points="362.0,121.7 396.0,139.4 396.0,203.4 362.0,185.7" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="430.0,121.7 396.0,139.4 396.0,203.4 430.0,185.7" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="396.0,104.0 430.0,121.7 396.0,139.4 362.0,121.7" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="396.0" y="107.7" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="600" fill="#211a16">3. boundary_constraint</text><polygon points="418.0,138.8 452.0,156.5 452.0,232.5 418.0,214.8" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="486.0,138.8 452.0,156.5 452.0,232.5 486.0,214.8" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="452.0,121.1 486.0,138.8 452.0,156.5 418.0,138.8" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="452.0" y="124.8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="600" fill="#211a16">4. waiting_or_movement</text><path d="M 284.0,59.4 L 340.0,102.6 L 396.0,121.7 L 452.0,138.8" fill="none" stroke="#9b4019" stroke-width="2.5" stroke-dasharray="5,3"/><circle cx="284.0" cy="59.4" r="4.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/><circle cx="340.0" cy="102.6" r="4.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/><circle cx="396.0" cy="121.7" r="4.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/><circle cx="452.0" cy="138.8" r="4.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/><text x="20" y="234" font-family="JetBrains Mono,monospace" font-size="10" fill="#54493f">0.6175-bit Entropy · 0.7136 Capacity · 7.0x Bayes Factor · 12,000 MCMC · ELBO &lt;= log Z</text></svg>
+        <ul class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>Bits and channel capacity set hard floors and ceilings for coding.</span></li>
+          <li><span class="cnum cnum--teal">2</span><span>Prior mass and K^D grids govern model selection and approximate inference.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>MacKay Information Theory · 6 Verified Labs · Provenance: draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>1 / 8</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Four Fundamental Realities Govern Every Lab" data-notes="Summarize the four limits before stepping through each of the six verified labs.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Four Fundamental Realities · Constraints</p>
+        <h2>Four Fundamental Realities Govern Every Lab</h2>
+        <p class="dek">Every concept in this repository answers one of four physical or mathematical constraints.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">Provenance: draft_awaiting_meaning_review</span>
+    </div>
+    
+    <div class="xr-grid">
+      <div class="xr-card copper">
+        <div class="xr-top"><code>information</code><span class="xr-count">Labs 01, 02, 05</span></div>
+        <div class="xr-bar"><span style="width:92%;"></span></div>
+        <p style="font-size:0.86rem;">Symbol odds set an exact bit floor (<code>0.6175</code> bits), channel noise sets a speed ceiling (<code>0.7136</code> bits/use), and wrong odds pay exact extra bits (<code>D_KL</code>).</p>
+      </div>
+      <div class="xr-card">
+        <div class="xr-top"><code>sample_support</code><span class="xr-count">Lab 03</span></div>
+        <div class="xr-bar"><span style="width:76%;"></span></div>
+        <p style="font-size:0.86rem;">Total prior probability sums to <code>1.0</code>, so unused parameter volume penalizes over-flexible models by <code>7.0x</code> when samples are limited.</p>
+      </div>
+      <div class="xr-card umber">
+        <div class="xr-top"><code>boundary_constraint</code><span class="xr-count">Lab 04</span></div>
+        <div class="xr-bar"><span style="width:82%;"></span></div>
+        <p style="font-size:0.86rem;">A <code>K^D</code> grid explodes with dimension <code>D</code>, forcing samplers to walk locally using unnormalized density ratios <code>P*(x')/P*(x)</code>.</p>
+      </div>
+      <div class="xr-card copper">
+        <div class="xr-top"><code>waiting_or_movement</code><span class="xr-count">Lab 06</span></div>
+        <div class="xr-bar"><span style="width:88%;"></span></div>
+        <p style="font-size:0.86rem;">Exact normalizing integrals take exponential time, so variational optimization trades a tight lower bound (<code>ELBO &lt;= log Z</code>) against factored variance collapse.</p>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>MacKay Information Theory · 6 Verified Labs</span>
+      <span>2 / 8</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Prefix-Free Variable-Length Codes Cut Bitrate 42.5% Down to the Entropy Floor" data-notes="Fixed-width binary codes give every symbol the same bit length, wasting bits whenever some outcomes happen far more often than others. In Chapter 4 (The Source Coding Theorem), a four-symbol weather-buoy stream with probabilities P = [0.90, 0.05, 0.03, 0.02] has fixed-width length 2.0 bits per symbol, even though its Shannon entropy is only H(X) = 0.6175 bits. Assigning shorter binary codewords to common symbols and longer codewords to rare symbols (lab01) with a prefix-free Huffman code cuts average length to 1.15 bits per symbol—a 42.5% bitrate reduction—while keeping the Kraft sum exact at 1.0. Disproof test: Make all four outcomes equally likely (P = [0.25, 0.25, 0.25, 0.25]): every symbol carries 2.0 bits of surprise, and variable-length coding can no longer beat fixed-width 2.0-bit coding.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Mechanism 01 · lab01</p>
+        <h2>Prefix-Free Variable-Length Codes Cut Bitrate 42.5% Down to the Entropy Floor</h2>
+        <p class="dek">Common symbols take short 1-bit tapes while rare symbols take longer 3-bit tapes, averaging 1.15 bits.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">information</span>
+    </div>
+    
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Exact Causal Mechanism (<code>lab01</code>)</h3>
+          <p>Fixed-width binary codes give every symbol the same bit length, wasting bits whenever some outcomes happen far more often than others. In Chapter 4 (<em>The Source Coding Theorem</em>), a four-symbol weather-buoy stream with probabilities <code>P = [0.90, 0.05, 0.03, 0.02]</code> has fixed-width length <code>2.0</code> bits per symbol, even though its Shannon entropy is only <code>H(X) = 0.6175</code> bits. Assigning shorter binary codewords to common symbols and longer codewords to rare symbols (<code>lab01</code>) with a prefix-free Huffman code cuts average length to <code>1.15</code> bits per symbol—a <strong>42.5%</strong> bitrate reduction—while keeping the Kraft sum exact at <code>1.0</code>.</p>
+        </div>
+        <div class="card card--teal">
+          <h3>Disproof Test</h3>
+          <p>Make all four outcomes equally likely (<code>P = [0.25, 0.25, 0.25, 0.25]</code>): every symbol carries <code>2.0</code> bits of surprise, and variable-length coding can no longer beat fixed-width <code>2.0</code>-bit coding.</p>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Fixed-Width Code</span><strong class="copper">2.0 bits</strong></div><div class="kpi"><span>Huffman Average (42.5% Saved)</span><strong class="teal">1.15 bits</strong></div><div class="kpi"><span>Shannon Entropy Floor</span><strong class="teal">0.6175 bits</strong></div><div class="kpi"><span>Exact Kraft Sum</span><strong class="teal">1.0</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 680 250" role="img" aria-label="2.5D isometric symbol blocks with heights by probability and rust codeword tapes averaging 1.15 bits"><rect x="0" y="0" width="680" height="250" fill="#fbf8f2" rx="6"/><polygon points="100.0,157.2 300.0,261.2 300.0,267.2 100.0,163.2" fill="#ebe3d6" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="410.0,204.0 300.0,261.2 300.0,267.2 410.0,210.0" fill="#ddd3c4" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="210.0,100.0 410.0,204.0 300.0,261.2 100.0,157.2" fill="#fbf8f2" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="184.0,66.3 210.0,79.8 210.0,147.8 184.0,134.3" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="236.0,66.3 210.0,79.8 210.0,147.8 236.0,134.3" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="210.0,52.8 236.0,66.3 210.0,79.8 184.0,66.3" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="164.0,140.8 182.0,150.2 182.0,156.2 164.0,146.8" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="196.0,142.9 182.0,150.2 182.0,156.2 196.0,148.9" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="178.0,133.5 196.0,142.9 182.0,150.2 164.0,140.8" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="228.0,133.2 254.0,146.7 254.0,170.7 228.0,157.2" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="280.0,133.2 254.0,146.7 254.0,170.7 280.0,157.2" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="254.0,119.7 280.0,133.2 254.0,146.7 228.0,133.2" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="208.0,163.7 226.0,173.0 226.0,179.0 208.0,169.7" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="240.0,165.8 226.0,173.0 226.0,179.0 240.0,171.8" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="222.0,156.4 240.0,165.8 226.0,173.0 208.0,163.7" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="190.0,173.0 208.0,182.4 208.0,188.4 190.0,179.0" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="222.0,175.1 208.0,182.4 208.0,188.4 222.0,181.1" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="204.0,165.8 222.0,175.1 208.0,182.4 190.0,173.0" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="272.0,164.1 298.0,177.6 298.0,193.6 272.0,180.1" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="324.0,164.1 298.0,177.6 298.0,193.6 324.0,180.1" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="298.0,150.6 324.0,164.1 298.0,177.6 272.0,164.1" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="252.0,186.6 270.0,195.9 270.0,201.9 252.0,192.6" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="284.0,188.6 270.0,195.9 270.0,201.9 284.0,194.6" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="266.0,179.3 284.0,188.6 270.0,195.9 252.0,186.6" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="234.0,195.9 252.0,205.3 252.0,211.3 234.0,201.9" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="266.0,198.0 252.0,205.3 252.0,211.3 266.0,204.0" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="248.0,188.6 266.0,198.0 252.0,205.3 234.0,195.9" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="216.0,205.3 234.0,214.6 234.0,220.6 216.0,211.3" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="248.0,207.4 234.0,214.6 234.0,220.6 248.0,213.4" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="230.0,198.0 248.0,207.4 234.0,214.6 216.0,205.3" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="316.0,191.0 342.0,204.5 342.0,216.5 316.0,203.0" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="368.0,191.0 342.0,204.5 342.0,216.5 368.0,203.0" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="342.0,177.4 368.0,191.0 342.0,204.5 316.0,191.0" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="296.0,209.4 314.0,218.8 314.0,224.8 296.0,215.4" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="328.0,211.5 314.0,218.8 314.0,224.8 328.0,217.5" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="310.0,202.2 328.0,211.5 314.0,218.8 296.0,209.4" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="278.0,218.8 296.0,228.2 296.0,234.2 278.0,224.8" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="310.0,220.9 296.0,228.2 296.0,234.2 310.0,226.9" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="292.0,211.5 310.0,220.9 296.0,228.2 278.0,218.8" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="260.0,228.2 278.0,237.5 278.0,243.5 260.0,234.2" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="292.0,230.2 278.0,237.5 278.0,243.5 292.0,236.2" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="274.0,220.9 292.0,230.2 278.0,237.5 260.0,228.2" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="24" y="34" font-family="Fraunces,serif" font-size="13" font-weight="600" fill="#211a16">Short Tapes for Common Symbols Cut Bitrate 42.5%</text><rect x="424" y="24" width="236" height="202" rx="8" fill="#ece4d5" stroke="#dccfba"/><text x="440" y="48" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" fill="#211a16">SOURCE CODING METRICS</text><text x="440" y="78" font-family="Inter Tight,sans-serif" font-size="11.5" fill="#54493f">Fixed-Width: 2.00 bits/sym</text><rect x="440" y="86" width="200" height="10" rx="3" fill="#8f7d69"/><text x="440" y="122" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600" fill="#9b4019">Huffman Code: 1.15 bits/sym</text><rect x="440" y="130" width="115" height="10" rx="3" fill="#9b4019"/><text x="440" y="166" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Shannon Floor: 0.6175 bits</text><rect x="440" y="174" width="62" height="10" rx="3" fill="#211a16"/><text x="440" y="208" font-family="JetBrains Mono,monospace" font-size="10" fill="#54493f">Kraft sum: 1.0 · Savings: 42.5%</text></svg>
+        <ul class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>Common symbols take short 1-bit tapes while rare symbols take longer 3-bit tapes, averaging 1.15 bits.</span></li><li><span class="cnum cnum--teal">2</span><span>Kraft's inequality (sum = 1.0) prevents shrinking all codewords below the 0.6175-bit entropy floor.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>MacKay Information Theory · 6 Verified Labs</span>
+      <span>3 / 8</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Shared Parity Block Codes Outrun Bit Repetition 1.71x Below Channel Capacity" data-notes="Repeating every bit three times fixes single-bit flips, yet cuts transmission rate to 0.3333 bits per channel use (lab02). On a Binary Symmetric Channel with flip probability f = 0.05, Shannon's channel capacity is C = 1 - H_2(0.05) = 0.7136 bits per channel use. Grouping 4 data bits with 3 shared parity checks into 7-bit codewords—the Hamming(7,4) block code—lifts the data rate to 0.5714 (1.71x higher than 3-bit repetition) while staying below C = 0.7136, yielding an analytical block error of 0.0444 (matching simulated 0.0424). Disproof test: Push the transmission rate R above channel capacity C = 0.7136: valid codewords crowd too closely in Hamming space, preventing any block length or parity rule from driving decoding error to zero.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Mechanism 02 · lab02</p>
+        <h2>Shared Parity Block Codes Outrun Bit Repetition 1.71x Below Channel Capacity</h2>
+        <p class="dek">3-bit repetition drops throughput to 0.3333 bits/use to survive single-bit noise flips.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">information</span>
+    </div>
+    
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Exact Causal Mechanism (<code>lab02</code>)</h3>
+          <p>Repeating every bit three times fixes single-bit flips, yet cuts transmission rate to <code>0.3333</code> bits per channel use (<code>lab02</code>). On a Binary Symmetric Channel with flip probability <code>f = 0.05</code>, Shannon's channel capacity is <code>C = 1 - H_2(0.05) = 0.7136</code> bits per channel use. Grouping <code>4</code> data bits with <code>3</code> shared parity checks into <code>7</code>-bit codewords—the <strong>Hamming(7,4)</strong> block code—lifts the data rate to <code>0.5714</code> (<strong>1.71x</strong> higher than 3-bit repetition) while staying below <code>C = 0.7136</code>, yielding an analytical block error of <code>0.0444</code> (matching simulated <code>0.0424</code>).</p>
+        </div>
+        <div class="card card--teal">
+          <h3>Disproof Test</h3>
+          <p>Push the transmission rate <code>R</code> above channel capacity <code>C = 0.7136</code>: valid codewords crowd too closely in Hamming space, preventing any block length or parity rule from driving decoding error to zero.</p>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Shannon Capacity (f = 0.05)</span><strong class="copper">0.7136</strong></div><div class="kpi"><span>3-Bit Repetition Rate</span><strong class="teal">0.3333</strong></div><div class="kpi"><span>Hamming(7,4) Rate (1.71x)</span><strong class="teal">0.5714</strong></div><div class="kpi"><span>Hamming Analytical Block Error</span><strong class="teal">0.0444</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 680 245" role="img" aria-label="2.5D isometric noisy channel comparing 3-bit repetition against Hamming(7,4) block code"><rect x="0" y="0" width="680" height="245" fill="#fbf8f2" rx="6"/><polygon points="100.0,152.0 320.0,266.4 320.0,272.4 100.0,158.0" fill="#ebe3d6" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="420.0,214.4 320.0,266.4 320.0,272.4 420.0,220.4" fill="#ddd3c4" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="200.0,100.0 420.0,214.4 320.0,266.4 100.0,152.0" fill="#fbf8f2" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="178.0,96.1 204.0,109.6 204.0,141.6 178.0,128.1" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="224.0,99.2 204.0,109.6 204.0,141.6 224.0,131.2" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="198.0,85.7 224.0,99.2 204.0,109.6 178.0,96.1" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="222.0,134.9 240.0,144.2 240.0,158.2 222.0,148.9" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="256.0,135.9 240.0,144.2 240.0,158.2 256.0,149.9" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="238.0,126.6 256.0,135.9 240.0,144.2 222.0,134.9" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="246.0,147.4 264.0,156.7 264.0,170.7 246.0,161.4" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="280.0,148.4 264.0,156.7 264.0,170.7 280.0,162.4" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="262.0,139.0 280.0,148.4 264.0,156.7 246.0,147.4" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="270.0,159.8 288.0,169.2 288.0,183.2 270.0,173.8" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="304.0,160.9 288.0,169.2 288.0,183.2 304.0,174.9" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="286.0,151.5 304.0,160.9 288.0,169.2 270.0,159.8" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="340.0,180.3 366.0,193.8 366.0,225.8 340.0,212.3" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="386.0,183.4 366.0,193.8 366.0,225.8 386.0,215.4" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="360.0,169.9 386.0,183.4 366.0,193.8 340.0,180.3" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="134.0,119.0 160.0,132.5 160.0,164.5 134.0,151.0" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="180.0,122.1 160.0,132.5 160.0,164.5 180.0,154.1" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="154.0,108.6 180.0,122.1 160.0,132.5 134.0,119.0" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="174.0,155.7 188.0,163.0 188.0,177.0 174.0,169.7" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="204.0,154.6 188.0,163.0 188.0,177.0 204.0,168.6" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="190.0,147.4 204.0,154.6 188.0,163.0 174.0,155.7" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="192.0,165.0 206.0,172.3 206.0,186.3 192.0,179.0" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="222.0,164.0 206.0,172.3 206.0,186.3 222.0,178.0" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="208.0,156.7 222.0,164.0 206.0,172.3 192.0,165.0" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="210.0,174.4 224.0,181.7 224.0,195.7 210.0,188.4" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="240.0,173.4 224.0,181.7 224.0,195.7 240.0,187.4" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="226.0,166.1 240.0,173.4 224.0,181.7 210.0,174.4" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="228.0,183.8 242.0,191.0 242.0,205.0 228.0,197.8" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="258.0,182.7 242.0,191.0 242.0,205.0 258.0,196.7" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="244.0,175.4 258.0,182.7 242.0,191.0 228.0,183.8" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="250.0,199.2 262.0,205.4 262.0,215.4 250.0,209.2" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="278.0,197.1 262.0,205.4 262.0,215.4 278.0,207.1" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="266.0,190.9 278.0,197.1 262.0,205.4 250.0,199.2" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="266.0,207.5 278.0,213.8 278.0,223.8 266.0,217.5" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="294.0,205.4 278.0,213.8 278.0,223.8 294.0,215.4" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="282.0,199.2 294.0,205.4 278.0,213.8 266.0,207.5" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="296.0,203.2 322.0,216.7 322.0,248.7 296.0,235.2" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="342.0,206.3 322.0,216.7 322.0,248.7 342.0,238.3" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="316.0,192.8 342.0,206.3 322.0,216.7 296.0,203.2" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="24" y="34" font-family="Fraunces,serif" font-size="13" font-weight="600" fill="#211a16">Hamming(7,4) Beats Repetition 1.71x Below Capacity 0.7136</text><rect x="424" y="24" width="236" height="196" rx="8" fill="#ece4d5" stroke="#dccfba"/><text x="440" y="48" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" fill="#211a16">BSC NOISE f = 0.05 (C = 0.7136)</text><text x="440" y="78" font-family="Inter Tight,sans-serif" font-size="11.5" fill="#54493f">3-Bit Repeat: 0.3333 bits/use</text><rect x="440" y="86" width="94" height="10" rx="3" fill="#8f7d69"/><text x="440" y="108" font-family="JetBrains Mono,monospace" font-size="10" fill="#54493f">block error: 0.0073</text><text x="440" y="140" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600" fill="#9b4019">Hamming(7,4): 0.5714 bits/use</text><rect x="440" y="148" width="160" height="10" rx="3" fill="#9b4019"/><text x="440" y="170" font-family="JetBrains Mono,monospace" font-size="10" fill="#9b4019">1.71x rate · err 0.0444 (MC 0.0424)</text><text x="440" y="200" font-family="JetBrains Mono,monospace" font-size="10" fill="#211a16">Capacity Ceiling: 0.7136</text></svg>
+        <ul class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>3-bit repetition drops throughput to 0.3333 bits/use to survive single-bit noise flips.</span></li><li><span class="cnum cnum--teal">2</span><span>Hamming(7,4) shares 3 parity checks across 4 data bits, lifting throughput 1.71x to 0.5714 below capacity 0.7136.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>MacKay Information Theory · 6 Verified Labs</span>
+      <span>4 / 8</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Marginal Evidence Picks the Simpler Model by 7.0x at Equal Peak Fit" data-notes="Comparing models only by their best-fit score rewards extra parameters that memorize noise. In Chapter 28 (Model Comparison and Occam's Razor), Bayesian model comparison integrates the likelihood over the prior range to compute marginal evidence. In lab03, both the simple 1-parameter model H_1 and the flexible 2-parameter model H_2 reach the exact same peak log-likelihood (7.947). Yet H_1 achieves marginal evidence 942.525215 compared to 134.646459 for H_2—a 7.0x Bayes factor in favor of the simpler explanation—because H_2 spreads its fixed prior probability budget of 1.0 over parameter regions the data never used. Disproof test: Generate data from a genuine 2-parameter pattern and collect enough samples N: the simpler model's best-fit likelihood drops sharply, and the richer model wins the marginal evidence integral.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Mechanism 03 · lab03</p>
+        <h2>Marginal Evidence Picks the Simpler Model by 7.0x at Equal Peak Fit</h2>
+        <p class="dek">Both models hit 7.947 peak log-likelihood, so best-fit scoring cannot separate them.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">sample_support</span>
+    </div>
+    
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Exact Causal Mechanism (<code>lab03</code>)</h3>
+          <p>Comparing models only by their best-fit score rewards extra parameters that memorize noise. In Chapter 28 (<em>Model Comparison and Occam's Razor</em>), Bayesian model comparison integrates the likelihood over the prior range to compute marginal evidence. In <code>lab03</code>, both the simple 1-parameter model <code>H_1</code> and the flexible 2-parameter model <code>H_2</code> reach the exact same peak log-likelihood (<code>7.947</code>). Yet <code>H_1</code> achieves marginal evidence <code>942.525215</code> compared to <code>134.646459</code> for <code>H_2</code>—a <strong>7.0x</strong> Bayes factor in favor of the simpler explanation—because <code>H_2</code> spreads its fixed prior probability budget of <code>1.0</code> over parameter regions the data never used.</p>
+        </div>
+        <div class="card card--teal">
+          <h3>Disproof Test</h3>
+          <p>Generate data from a genuine 2-parameter pattern and collect enough samples <code>N</code>: the simpler model's best-fit likelihood drops sharply, and the richer model wins the marginal evidence integral.</p>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Tied Peak Log-Likelihood</span><strong class="copper">7.947</strong></div><div class="kpi"><span>H1 (1-Param) Marginal Evidence</span><strong class="teal">942.53</strong></div><div class="kpi"><span>H2 (2-Param) Marginal Evidence</span><strong class="teal">134.65</strong></div><div class="kpi"><span>Bayes Factor (H1 / H2)</span><strong class="teal">7.0x</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 680 245" role="img" aria-label="2.5D isometric prior volume slab showing H1 concentrated evidence 942.53 vs H2 spread evidence 134.65"><rect x="0" y="0" width="680" height="245" fill="#fbf8f2" rx="6"/><polygon points="100.0,157.0 310.0,266.2 310.0,272.2 100.0,163.0" fill="#ebe3d6" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="410.0,214.2 310.0,266.2 310.0,272.2 410.0,220.2" fill="#ddd3c4" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="200.0,105.0 410.0,214.2 310.0,266.2 100.0,157.0" fill="#fbf8f2" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="168.0,83.0 200.0,99.6 200.0,173.6 168.0,157.0" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="232.0,83.0 200.0,99.6 200.0,173.6 232.0,157.0" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="200.0,66.4 232.0,83.0 200.0,99.6 168.0,83.0" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="222.0,187.8 304.0,230.4 304.0,246.4 222.0,203.8" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="372.0,195.1 304.0,230.4 304.0,246.4 372.0,211.1" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="290.0,152.4 372.0,195.1 304.0,230.4 222.0,187.8" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="24" y="34" font-family="Fraunces,serif" font-size="13" font-weight="600" fill="#211a16">Equal Peak Fit (7.947), Yet Marginal Evidence Picks H1 by 7.0x</text><rect x="424" y="24" width="236" height="196" rx="8" fill="#ece4d5" stroke="#dccfba"/><text x="440" y="48" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" fill="#211a16">BAYESIAN OCCAM FACTOR</text><text x="440" y="76" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600" fill="#9b4019">H1 (1 Parameter): 942.525</text><rect x="440" y="84" width="200" height="12" rx="3" fill="#9b4019"/><text x="440" y="124" font-family="Inter Tight,sans-serif" font-size="11.5" fill="#54493f">H2 (2 Parameters): 134.646</text><rect x="440" y="132" width="29" height="12" rx="3" fill="#8f7d69"/><text x="440" y="168" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#211a16">Peak Log-Likelihood: 7.947 (tied)</text><text x="440" y="192" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#9b4019">Bayes Factor H1/H2: 7.0x</text></svg>
+        <ul class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>Both models hit 7.947 peak log-likelihood, so best-fit scoring cannot separate them.</span></li><li><span class="cnum cnum--teal">2</span><span>Because total prior mass equals 1.0, H2 dilutes its density across unused parameter space and loses by 7.0x.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>MacKay Information Theory · 6 Verified Labs</span>
+      <span>5 / 8</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Guided Random Walks Recover Correlated Posteriors Without Knowing Z" data-notes="A uniform grid with K points per axis requires K^D evaluations in D dimensions, exploding exponentially while nearly every grid point lands in empty low-density space (Chapter 29, Monte Carlo Methods). Metropolis-Hastings sampling (lab04) replaces exhaustive grids with a guided random walk that proposes local moves and accepts or rejects them using only the unnormalized density ratio P*(x') / P*(x), canceling the unknown normalizing constant Z. Across 12,000 kept samples (0.4792 acceptance rate) on a correlated 2D Gaussian with true covariance 0.8, the chain recovers mean 0.0892 (true 0.0), variance 0.9521 (true 1.0), and covariance 0.7559 without ever computing Z. Disproof test: Split the target density into two isolated islands separated by a deep zero-density canyon: a local random-walk chain stays trapped in one island and misestimates global averages.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Mechanism 04 · lab04</p>
+        <h2>Guided Random Walks Recover Correlated Posteriors Without Knowing Z</h2>
+        <p class="dek">Evaluating K^D grid points wastes compute in empty corners as dimension D grows.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">boundary_constraint</span>
+    </div>
+    
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Exact Causal Mechanism (<code>lab04</code>)</h3>
+          <p>A uniform grid with <code>K</code> points per axis requires <code>K^D</code> evaluations in <code>D</code> dimensions, exploding exponentially while nearly every grid point lands in empty low-density space (Chapter 29, <em>Monte Carlo Methods</em>). Metropolis-Hastings sampling (<code>lab04</code>) replaces exhaustive grids with a guided random walk that proposes local moves and accepts or rejects them using only the unnormalized density ratio <code>P*(x') / P*(x)</code>, canceling the unknown normalizing constant <code>Z</code>. Across <code>12,000</code> kept samples (<code>0.4792</code> acceptance rate) on a correlated 2D Gaussian with true covariance <code>0.8</code>, the chain recovers mean <code>0.0892</code> (true <code>0.0</code>), variance <code>0.9521</code> (true <code>1.0</code>), and covariance <code>0.7559</code> without ever computing <code>Z</code>.</p>
+        </div>
+        <div class="card card--teal">
+          <h3>Disproof Test</h3>
+          <p>Split the target density into two isolated islands separated by a deep zero-density canyon: a local random-walk chain stays trapped in one island and misestimates global averages.</p>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Kept MCMC Samples</span><strong class="copper">12,000</strong></div><div class="kpi"><span>Acceptance Rate</span><strong class="teal">0.4792</strong></div><div class="kpi"><span>Estimated Var X (true 1.0)</span><strong class="teal">0.9521</strong></div><div class="kpi"><span>Estimated Cov XY (true 0.8)</span><strong class="teal">0.7559</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 680 245" role="img" aria-label="2.5D isometric correlated ridge with Metropolis-Hastings random walk vs empty K^D grid"><rect x="0" y="0" width="680" height="245" fill="#fbf8f2" rx="6"/><polygon points="95.0,157.2 295.0,261.2 295.0,267.2 95.0,163.2" fill="#ebe3d6" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="405.0,204.0 295.0,261.2 295.0,267.2 405.0,210.0" fill="#ddd3c4" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="205.0,100.0 405.0,204.0 295.0,261.2 95.0,157.2" fill="#fbf8f2" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="191.0,116.7 225.0,134.4 225.0,162.4 191.0,144.7" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="259.0,116.7 225.0,134.4 225.0,162.4 259.0,144.7" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="225.0,99.0 259.0,116.7 225.0,134.4 191.0,116.7" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="207.0,126.0 245.0,145.8 245.0,197.8 207.0,178.0" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="283.0,126.0 245.0,145.8 245.0,197.8 283.0,178.0" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="245.0,106.2 283.0,126.0 245.0,145.8 207.0,126.0" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="231.0,179.2 265.0,196.9 265.0,226.9 231.0,209.2" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="299.0,179.2 265.0,196.9 265.0,226.9 299.0,209.2" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="265.0,161.5 299.0,179.2 265.0,196.9 231.0,179.2" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><path d="M 205.0,99.3 L 223.0,114.9 L 231.0,111.6 L 245.0,123.0 L 251.0,160.6 L 265.0,176.2" fill="none" stroke="#9b4019" stroke-width="2.6"/><circle cx="205.0" cy="99.3" r="3.8" fill="#9b4019" stroke="#fbf8f2" stroke-width="1"/><circle cx="223.0" cy="114.9" r="3.8" fill="#9b4019" stroke="#fbf8f2" stroke-width="1"/><circle cx="231.0" cy="111.6" r="3.8" fill="#9b4019" stroke="#fbf8f2" stroke-width="1"/><circle cx="245.0" cy="123.0" r="3.8" fill="#9b4019" stroke="#fbf8f2" stroke-width="1"/><circle cx="251.0" cy="160.6" r="3.8" fill="#9b4019" stroke="#fbf8f2" stroke-width="1"/><circle cx="265.0" cy="176.2" r="3.8" fill="#9b4019" stroke="#fbf8f2" stroke-width="1"/><text x="24" y="34" font-family="Fraunces,serif" font-size="13" font-weight="600" fill="#211a16">Guided Walk Recovers Correlated Posterior Without Z</text><rect x="424" y="24" width="236" height="196" rx="8" fill="#ece4d5" stroke="#dccfba"/><text x="440" y="48" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" fill="#211a16">12,000 KEPT SAMPLES</text><text x="440" y="76" font-family="JetBrains Mono,monospace" font-size="11" fill="#9b4019">Acceptance Rate: 0.4792</text><text x="440" y="106" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#211a16">Est Mean X: 0.0892 (true 0.0)</text><text x="440" y="132" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#211a16">Est Var X:  0.9521 (true 1.0)</text><text x="440" y="158" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" fill="#9b4019">Est Cov XY: 0.7559 (true 0.8)</text><text x="440" y="192" font-family="Inter Tight,sans-serif" font-size="10.5" fill="#54493f">Bypasses K^D grid via P*(x')/P*(x)</text></svg>
+        <ul class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>Evaluating K^D grid points wastes compute in empty corners as dimension D grows.</span></li><li><span class="cnum cnum--teal">2</span><span>Accepting moves via P*(x')/P*(x) cancels Z and recovers covariance 0.7559 (true 0.8) in 12,000 samples.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>MacKay Information Theory · 6 Verified Labs</span>
+      <span>6 / 8</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Mismatched Probability Codes Pay Exact Extra Bits—and Infinity on Zero Odds" data-notes="Designing a code around assumed probabilities Q(x) when reality follows P(x) yields expected message length H(P, Q); subtracting true entropy H(P) leaves the exact mismatch penalty D(P || Q) &gt;= 0 (Chapter 4, Gibbs' inequality). In lab05, a true source with entropy 1.485475 bits pays 0.0 extra bits when Q = P (q_rare = 0.2). Shrinking q_rare to 0.1, 0.01, and 0.001 raises the coding penalty monotonically to 0.06406, 0.618443, and 1.272383 bits per symbol, while D_KL(P||Q) = 0.322882 differs from D_KL(Q||P) = 0.279586 by 0.043296. Setting q_rare = 0.0 when P(rare) = 0.2 triggers a support failure with infinite penalty (inf). Disproof test: Assign Q(x) = 0 to any outcome that actually occurs (P(x) &gt; 0): expected message length jumps immediately to +inf instead of staying bounded.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Mechanism 05 · lab05</p>
+        <h2>Mismatched Probability Codes Pay Exact Extra Bits—and Infinity on Zero Odds</h2>
+        <p class="dek">Every underestimate of rare-event odds adds exact extra bits (0.06406 -> 0.618443 -> 1.272383).</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">information</span>
+    </div>
+    
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Exact Causal Mechanism (<code>lab05</code>)</h3>
+          <p>Designing a code around assumed probabilities <code>Q(x)</code> when reality follows <code>P(x)</code> yields expected message length <code>H(P, Q)</code>; subtracting true entropy <code>H(P)</code> leaves the exact mismatch penalty <code>D(P || Q) &gt;= 0</code> (Chapter 4, Gibbs' inequality). In <code>lab05</code>, a true source with entropy <code>1.485475</code> bits pays <code>0.0</code> extra bits when <code>Q = P</code> (<code>q_rare = 0.2</code>). Shrinking <code>q_rare</code> to <code>0.1</code>, <code>0.01</code>, and <code>0.001</code> raises the coding penalty monotonically to <code>0.06406</code>, <code>0.618443</code>, and <code>1.272383</code> bits per symbol, while <code>D_KL(P||Q) = 0.322882</code> differs from <code>D_KL(Q||P) = 0.279586</code> by <code>0.043296</code>. Setting <code>q_rare = 0.0</code> when <code>P(rare) = 0.2</code> triggers a support failure with infinite penalty (<code>inf</code>).</p>
+        </div>
+        <div class="card card--teal">
+          <h3>Disproof Test</h3>
+          <p>Assign <code>Q(x) = 0</code> to any outcome that actually occurs (<code>P(x) &gt; 0</code>): expected message length jumps immediately to <code>+inf</code> instead of staying bounded.</p>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>True Source Entropy (bits)</span><strong class="copper">1.485475</strong></div><div class="kpi"><span>D_KL(P || Q) Mismatch</span><strong class="teal">0.322882</strong></div><div class="kpi"><span>Asymmetry Gap vs D_KL(Q || P)</span><strong class="teal">0.043296</strong></div><div class="kpi"><span>Support Failure at q_rare = 0.0</span><strong class="teal">inf</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 680 245" role="img" aria-label="KL divergence coding penalty rising monotonically as q_rare shrinks, blowing up to inf at q_rare=0"><rect x="0" y="0" width="680" height="245" fill="#fbf8f2" rx="6"/><text x="24" y="30" font-family="Fraunces,serif" font-size="13.5" font-weight="600" fill="#211a16">Wrong-Odds Penalty D(P || Q) Grows Until Zero Odds Hit Infinity</text><rect x="48" y="48" width="356" height="164" fill="#ece4d5" stroke="#8f7d69" rx="6"/><rect x="74" y="188" width="36" height="4" rx="3" fill="#8f7d69"/><text x="92" y="182" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#8f7d69">0.0</text><text x="92" y="206" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#211a16">q=0.20</text><rect x="138" y="178" width="36" height="14" rx="3" fill="#8f7d69"/><text x="156" y="172" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#8f7d69">0.064</text><text x="156" y="206" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#211a16">q=0.10</text><rect x="202" y="126" width="36" height="66" rx="3" fill="#9b4019"/><text x="220" y="120" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#9b4019">0.618</text><text x="220" y="206" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#211a16">q=0.01</text><rect x="266" y="74" width="36" height="118" rx="3" fill="#9b4019"/><text x="284" y="68" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#9b4019">1.272</text><text x="284" y="206" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#211a16">q=0.001</text><rect x="330" y="52" width="36" height="140" rx="3" fill="#211a16"/><text x="348" y="46" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#211a16">inf</text><text x="348" y="206" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#211a16">q=0.000</text><rect x="422" y="48" width="238" height="164" rx="8" fill="#ece4d5" stroke="#dccfba"/><text x="438" y="72" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" fill="#211a16">ENTROPY &amp; ASYMMETRY</text><text x="438" y="100" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#211a16">True H(P): 1.485475 bits</text><text x="438" y="126" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#9b4019">D_KL(P||Q): 0.322882 bits</text><text x="438" y="150" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#54493f">D_KL(Q||P): 0.279586 bits</text><text x="438" y="176" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" fill="#211a16">Asymmetry Gap: 0.043296</text><text x="438" y="198" font-family="Inter Tight,sans-serif" font-size="10" fill="#9b4019">q_rare = 0.0 -> Support Failure (inf)</text></svg>
+        <ul class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>Every underestimate of rare-event odds adds exact extra bits (0.06406 -> 0.618443 -> 1.272383).</span></li><li><span class="cnum cnum--teal">2</span><span>Assigning zero odds (q_rare = 0.0) to a real event triggers an immediate infinite coding penalty.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>MacKay Information Theory · 6 Verified Labs</span>
+      <span>7 / 8</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Variational Free Energy Bounds Log Z—and Collapses Variance Under High Correlation" data-notes="Exact Bayesian inference requires computing ln Z over exponentially many latent states (Chapter 33, Variational Methods). Minimizing variational free energy maximizes ELBO(Q) = ln Z - D(Q || P) &lt;= ln Z, turning intractable integration into optimization. In lab06, a factored mean-field Gaussian Q(z_1)Q(z_2) matches ln Z = 1.837877 with 0.0 gap when correlation rho = 0.0. As true posterior correlation climbs through 0.3, 0.6, 0.9, and 0.98, ELBO(Q) stays strictly below ln Z (-1.391049 &lt; 0.223414), yet the relative-entropy gap widens to 1.614463 and mean-field marginal variance collapses from 1.0 down to 0.0396. Disproof test: Sweep correlation rho -&gt; 1 under a factored family Q(z_1)Q(z_2): instead of tracking the true 1.0 marginal spread, mean-field variance shrinks as (1 - rho^2) toward zero.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Mechanism 06 · lab06</p>
+        <h2>Variational Free Energy Bounds Log Z—and Collapses Variance Under High Correlation</h2>
+        <p class="dek">ELBO always stays below log Z, turning intractable integration into fast optimization.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">waiting_or_movement</span>
+    </div>
+    
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Exact Causal Mechanism (<code>lab06</code>)</h3>
+          <p>Exact Bayesian inference requires computing <code>ln Z</code> over exponentially many latent states (Chapter 33, <em>Variational Methods</em>). Minimizing variational free energy maximizes <code>ELBO(Q) = ln Z - D(Q || P) &lt;= ln Z</code>, turning intractable integration into optimization. In <code>lab06</code>, a factored mean-field Gaussian <code>Q(z_1)Q(z_2)</code> matches <code>ln Z = 1.837877</code> with <code>0.0</code> gap when correlation <code>rho = 0.0</code>. As true posterior correlation climbs through <code>0.3</code>, <code>0.6</code>, <code>0.9</code>, and <code>0.98</code>, <code>ELBO(Q)</code> stays strictly below <code>ln Z</code> (<code>-1.391049 &lt; 0.223414</code>), yet the relative-entropy gap widens to <code>1.614463</code> and mean-field marginal variance collapses from <code>1.0</code> down to <code>0.0396</code>.</p>
+        </div>
+        <div class="card card--teal">
+          <h3>Disproof Test</h3>
+          <p>Sweep correlation <code>rho -&gt; 1</code> under a factored family <code>Q(z_1)Q(z_2)</code>: instead of tracking the true <code>1.0</code> marginal spread, mean-field variance shrinks as <code>(1 - rho^2)</code> toward zero.</p>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Exact Match at rho = 0.0</span><strong class="copper">1.837877</strong></div><div class="kpi"><span>ELBO at rho = 0.98 (<= log Z)</span><strong class="teal">-1.391049</strong></div><div class="kpi"><span>KL Gap at rho = 0.98</span><strong class="teal">1.614463</strong></div><div class="kpi"><span>Mean-Field Var (true 1.0)</span><strong class="teal">0.0396</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 680 245" role="img" aria-label="Tilted correlated posterior vs axis-aligned mean-field disc shrinking variance to 0.0396 at rho=0.98"><rect x="0" y="0" width="680" height="245" fill="#fbf8f2" rx="6"/><text x="24" y="30" font-family="Fraunces,serif" font-size="13.5" font-weight="600" fill="#211a16">ELBO Bounds log Z, Yet Mean-Field Variance Collapses at High Correlation</text><rect x="24" y="48" width="356" height="168" rx="8" fill="#ece4d5" stroke="#dccfba"/><ellipse cx="202" cy="132" rx="130" ry="28" transform="rotate(-28 202 132)" fill="none" stroke="#211a16" stroke-width="2.4" stroke-dasharray="6,3"/><circle cx="202" cy="132" r="24" fill="rgba(155,64,25,0.16)" stroke="#9b4019" stroke-width="2.6"/><text x="202" y="198" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="10.5" fill="#211a16">Dashed: True Correlated Posterior (var = 1.0)</text><text x="202" y="72" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="600" fill="#9b4019">Rust: Factored Q(z1)Q(z2) (var = 0.0396)</text><rect x="398" y="48" width="262" height="168" rx="8" fill="#ece4d5" stroke="#dccfba"/><text x="414" y="72" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" fill="#211a16">CORRELATION SWEEP (ELBO &lt;= log Z)</text><text x="414" y="100" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#211a16">rho=0.00: gap 0.0000 · var 1.000</text><text x="414" y="124" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#54493f">rho=0.60: gap 0.2231 · var 0.640</text><text x="414" y="148" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#9b4019">rho=0.90: gap 0.8304 · var 0.190</text><text x="414" y="172" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#9b4019">rho=0.98: gap 1.6145 · var 0.0396</text><text x="414" y="198" font-family="Inter Tight,sans-serif" font-size="10" fill="#54493f">At rho=0.98: ELBO -1.3910 &lt; log Z 0.2234</text></svg>
+        <ul class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>ELBO always stays below log Z, turning intractable integration into fast optimization.</span></li><li><span class="cnum cnum--teal">2</span><span>Axis-aligned Q(z1)Q(z2) cannot tilt with correlation, collapsing marginal variance to 0.0396 at rho = 0.98.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>MacKay Information Theory · 6 Verified Labs · Provenance: draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>8 / 8</span>
+    </div>
+  </section>
+</main>
+
+<div class="overview-overlay" id="overview-overlay" aria-label="Deck grid">
+  <div class="overview-grid" id="overview-grid"></div>
+</div>
+
+<aside class="notes-drawer" id="notes-drawer" aria-label="Speaker notes">
+  <header>
+    <span id="notes-title">Speaker Notes</span>
+    <button type="button" class="btn" id="btn-close-notes" style="padding:4px 8px;">Close (N)</button>
+  </header>
+  <p id="notes-body"></p>
+</aside>
+
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let current = 0;
+
+  const counterEl = document.getElementById('slide-counter');
+  const fillEl = document.getElementById('progress-fill');
+  const overviewOverlay = document.getElementById('overview-overlay');
+  const overviewGrid = document.getElementById('overview-grid');
+  const notesDrawer = document.getElementById('notes-drawer');
+  const notesTitle = document.getElementById('notes-title');
+  const notesBody = document.getElementById('notes-body');
+  const btnGrid = document.getElementById('btn-grid');
+  const btnNotes = document.getElementById('btn-notes');
+
+  function buildOverview() {
+    overviewGrid.innerHTML = '';
+    slides.forEach((s, idx) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'ov-card' + (idx === current ? ' current' : '');
+      const eyebrow = s.querySelector('.eyebrow')?.textContent || `#${idx + 1}`;
+      const title = s.dataset.title || `Frame ${idx + 1}`;
+      const dek = s.querySelector('.dek')?.textContent || '';
+      card.innerHTML = `<small>${String(idx + 1).padStart(2, '0')} &middot; ${eyebrow.split('·')[0]}</small><h4>${title}</h4><p>${dek.slice(0, 95)}${dek.length > 95 ? '...' : ''}</p>`;
+      card.addEventListener('click', () => {
+        goTo(idx);
+        toggleGrid(false);
+      });
+      overviewGrid.appendChild(card);
+    });
+  }
+
+  function goTo(index) {
+    current = Math.max(0, Math.min(total - 1, index));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    counterEl.textContent = `${current + 1} / ${total}`;
+    fillEl.style.width = `${((current + 1) / total) * 100}%`;
+    notesTitle.textContent = `Speaker Notes · ${current + 1} / ${total} (${slides[current].dataset.title || ''})`;
+    notesBody.textContent = slides[current].dataset.notes || '';
+    history.replaceState(null, '', `#frame-${current + 1}`);
+    if (overviewOverlay.classList.contains('open')) buildOverview();
+  }
+
+  function toggleGrid(force) {
+    const open = typeof force === 'boolean' ? force : !overviewOverlay.classList.contains('open');
+    overviewOverlay.classList.toggle('open', open);
+    btnGrid.classList.toggle('active', open);
+    if (open) buildOverview();
+  }
+
+  function toggleNotes(force) {
+    const open = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('open');
+    notesDrawer.classList.toggle('open', open);
+    btnNotes.classList.toggle('active', open);
+  }
+
+  document.getElementById('btn-prev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('btn-next').addEventListener('click', () => goTo(current + 1));
+  btnGrid.addEventListener('click', () => toggleGrid());
+  btnNotes.addEventListener('click', () => toggleNotes());
+  document.getElementById('btn-close-notes').addEventListener('click', () => toggleNotes(false));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+      e.preventDefault();
+      goTo(current + 1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goTo(current - 1);
+    } else if (e.key === 'Home') {
+      goTo(0);
+    } else if (e.key === 'End') {
+      goTo(total - 1);
+    } else if (e.key === 'g' || e.key === 'G') {
+      toggleGrid();
+    } else if (e.key === 'n' || e.key === 'N') {
+      toggleNotes();
+    } else if (e.key === 'Escape') {
+      toggleGrid(false);
+      toggleNotes(false);
+    }
+  });
+
+  const hashMatch = window.location.hash.match(/^#frame-(\d+)$/);
+  if (hashMatch) {
+    const idx = parseInt(hashMatch[1], 10) - 1;
+    if (!Number.isNaN(idx)) goTo(idx);
+  } else {
+    goTo(0);
+  }
+})();
+</script>
+</body>
+</html>
